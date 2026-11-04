@@ -439,6 +439,7 @@ U("cardId", {effects: [
 - Use `type: "frame"` with `svg` property containing full SVG markup.
 - When creating icon from frame, must set `layout: "none"`.
 - Always `capture_screenshot({fileUrl, nodeIds: [iconId]})` after creating SVG icons to verify (no `screenShotDir`).
+- **图形从哪来、凭什么算对** → `references/icon-production.md`（取源优先级 / 双态成对 / 三指标量化验收）。本节只管画布落地语法，不重复判据。
 
 ```javascript
 icon=I("parent", {

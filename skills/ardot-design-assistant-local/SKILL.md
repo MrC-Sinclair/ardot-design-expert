@@ -2,17 +2,18 @@
 name: ardot-design-assistant-local
 description: |
   Ardot 画布设计助手（自包含）：在 .ardot 文件上创建 / 修改 UI 界面、页面、布局、组件，
-  以及设计稿转前端代码、设计↔代码双向校对、设计稿质量走查、网站风格提取、幻灯片生成。
+  以及设计稿转前端代码、设计↔代码双向校对、设计稿质量走查、网站风格提取、幻灯片生成、图标套装制作与验收。
   当用户说 "设计一个页面 / 屏幕"、"画一个落地页"、"做个 dashboard"、"修改这个设计"、"生成风格指南 / 设计系统"、
   "设计稿转代码 / 出码"、"生成幻灯片 / 演示文稿"、"一比一还原 / 复刻设计稿"、"导出为网页"、
   "对齐真实代码 / 校对设计稿 / 和代码对比一下"、"评审设计稿 / 走查"，或英文
   "design a page / screen", "create a landing page", "build a UI", "modify the design",
   "design to code", "generate slides", "pixel-perfect reproduction", "align design to code",
-  "design review", "critique" 时使用。
+  "design review", "critique" 时使用；说 "做一套图标 / 画图标 / 图标家族 / 线性图标" 或
+  "icon set / icon family / linear icons" 时同样使用。
   Triggers 覆盖中英文口语化表达。所有画布操作必须经过 ardot MCP 工具。
   本 skill 自带全部规则与工作流，不依赖任何外部 skill，可在任意支持 MCP 的 IDE 中独立运行。
 metadata:
-  version: "1.7.3"
+  version: "1.8.4"
   author: Sinclair
   license: MIT
   upstream: "WorkBuddy built-in design skills 5.8.3（2026-10-18 对齐）"
@@ -63,9 +64,11 @@ metadata:
 （`create_design` / `open_design`）与画布操作类工具可能不在同一命名空间**。
 
 1. 找出当前会话所有 `mcp__ardot*` 前缀的命名空间。
-2. 探测画布通道：`fetch_editor_state({ fileUrl })` 或 `fetch_file_info()`。
+2. 探测画布通道：**只用 `fetch_editor_state({ fileUrl })`**。
    - 正常返回 → 该命名空间即**画布通道**，固定使用，不再更换。
+   - 报 `does not exist` → **通道是通的**，是 fileId 不对：找用户要正确链接，换命名空间无用。
    - `NO_ADAPTER` / 工具不存在 → 换下一个命名空间重试。
+   - ⛔ **不要用 `fetch_file_info` 当探针**（1.8.4 实测更正）：它对**不存在的文件也返回 `success`**，只把 URL 回显一遍。用它探测会把"通道不通 / 文件不存在"误判成"一切正常"，之后每一步都建在错前提上。它只适合读文件名与权限，且**必须传 `fileUrl`**——schema 里是 `required`。工具描述写的"当前活动文件"不等于"可无参调用"，以 schema 为准。
 3. **文件开关通道单独判定**：`create_design` / `open_design` 未必在画布通道下。
    - 有 → 可代用户建 / 开文件（异步，调用后等待就绪，用 `fetch_file_info` 确认）。
    - 都没有 → **不要**尝试代开代建，引导用户在 Ardot 编辑器中手动打开 / 新建 `.ardot` 文件。
@@ -81,7 +84,7 @@ metadata:
 
 | # | 探测项 | 怎么探 | 探到 → | 探不到 → |
 |---|---|---|---|---|
-| 1 | 画布通道 | `fetch_editor_state` / `fetch_file_info` | 正常做设计 | Spec Mode（见文末） |
+| 1 | 画布通道 | `fetch_editor_state({ fileUrl })`；**勿用 `fetch_file_info`**（它不校验存在性） | 正常做设计 | Spec Mode（见文末） |
 | 2 | 宿主指令块 | 会话里是否出现 `<ardot_file_directive>` / `<ardot_image_gen>` / `<ardot_design_style>` | 服从注入 | 按 `design-mode-equivalents.md` 的等价规则自判 |
 | 3 | 真图能力 | `ImageGen`（或 `miora_*`）是否存在 | 生图 → `register_assets` → PUT → `upload_images` | 降级 `G(node,"placeholder",...)` + 交付时给出建议 prompt |
 | 4 | Miora 工具集 | `miora_*` + `connect_cloud_service` 是否注册 | 走 `references/miora/` 家族 | 停止该路线并告知；**只出图**时用 ImageGen 兜底 |
@@ -160,6 +163,7 @@ metadata:
 | `references/shared-styles.md` | 共享样式绑定 `textStyleId` / `fillStyleId` |
 | `references/batch-edit-tool-usage.md` | **`batch_edit` 完整操作手册**（I/U/C/M/D/G 语法、常见错误属性、字号字重对齐枚举）。**每次用 `batch_edit` 都要读** |
 | `references/apply-variables-tool-usage.md` | `apply_variables` 使用手册。每次用 `apply_variables` 都要读 |
+| `references/icon-production.md` | **图标取源与验收判据**：源优先级 / 选中态四选一（形状·承载·重量·装饰）/ 描边→面性的唯一做法 / 尺寸与光学 / 三指标量化阈值 / 反模式。**画任何图标之前必读**（配套 `scripts/icon-audit.py`） |
 
 ### 工作流
 
@@ -298,6 +302,10 @@ metadata:
 | 6.5 | logo, 标识, 标志, 品牌图形, wordmark | `references/guidelines-logo.md`（⚠️ 自建标准；无布尔运算） |
 | 7 | web app（默认） | `guidelines-web-app.md` |
 
+> **含图标的任务**（不管上表命中哪一行）：另需 Read `references/icon-production.md`。
+> 它是**横切规则**，不是类型手册——图标出现在任何类型的界面里，判据都一样。
+> ⛔ 没有读它就开始画图标 = 凭记忆生成 path，本类返工的第一原因。
+
 > ⛔ **用户指引优先**：用户给出的风格约束（自由文本、`DESIGN.md`、design tokens）与任何指南、
 > 产品类型先验、或选中的风格模板冲突时，**一律听用户的**。模板和内置指南只填补未指定的空白。
 
@@ -420,8 +428,8 @@ metadata:
 | 布局尺寸 | 设 `layout` 后显式给 `width`/`height`；动态用 `fill_container` / `hug_contents` | 假设 auto layout 自动给尺寸 |
 | flex 子节点定位 | 需绝对定位时 `layoutPositioning: "ABSOLUTE"` | 在 flex 子节点上直接设 `x`/`y`（会被忽略） |
 | 图片 | 无 image 节点类型；先插 frame，占位用 `G(node,"placeholder",...)`，真图走生图 → `upload_images` 绑 fill | 粘贴外部 URL / 用 image 节点 / 用 `G()` 生成真图 |
-| 图标 | frame 设 `layout:"none"` + 做成组件 + `I(type:"ref")` 插入；生成后截图验证 | 用 icon font / 不设 `layout:none` |
-| 图标（代码内联） | 改 `<path d>` 时遵循 `design-rules.md` 的「Raw-code SVG」小节：复制权威源（tdesign-icons / lucide / feather）或渲染验证 | 凭记忆手写 path 几何 / 未渲染就交付 |
+| 图标 | 先读 `references/icon-production.md`：取源 → 选中态信号 → 三指标量化；画布侧 frame 设 `layout:"none"` + 做成组件 + `I(type:"ref")` 插入 | 凭记忆写 path / 用 icon font / 只靠截图验收 |
+| 图标（代码内联） | 改 `<path d>` 同样受 `icon-production.md` 约束：复制权威源或渲染后验证，不造几何 | 凭记忆手写 path 几何 / 未渲染就交付 |
 | emoji | 文本节点只放纯文本；图标单独做 SVG frame | 用 emoji / Unicode 符号当图标 |
 | 变量绑定 | 文件有对应 token 时必须绑：`$<variableId>`（如 `$357:1`）或 `$:<SetName>:<VariableName>`（如 `$:Semantic:bg-color`），同一文件二选一；写之前先 `fetch_variables` | `#xxxxxx` 字面量（`effects` 阴影色除外）/ `$primary-color` 这类写法 / 两种寻址混用 |
 | 节点命名 | 每个新建 / 复制节点都有有意义的 `name` | 无名节点 |
@@ -447,6 +455,7 @@ metadata:
 | 设计稿对齐真实代码（改设计贴代码） | `references/code-review-workflow.md` 模式 B |
 | 设计稿质量评审（审**设计稿本身**） | `references/design-review-workflow.md` |
 | **改版 / 现代化 / 翻新（已有设计稿）** | `references/redesign-protocol.md`。⛔ **先判三模式**（绿地 / 保留式 / 推翻式），判不出就问一句，别默认推翻；⛔ 未审计不许动手 |
+| **图标套装 / 图标家族 / 线性图标 / 面性图标** | 硬门：先 Read `references/icon-production.md`（取源优先级 → 选中态信号 → 三指标量化验收）。⛔ 不许凭记忆写 path，不许把描边膨胀当实心版；交付前跑 `scripts/icon-audit.py`，把外框 / 墨量 / 中心三项数字贴出来 |
 | **通用海报 / 封面 / banner** | `references/guidelines-poster.md`（画布内可编辑交付物） |
 | **直播海报** | `references/livestream-poster/overview.md` → 按其工作流选择表进 `workflows/style-reference\|style-selection\|style-matching.md`，再 `render-and-compose.md` 出图排版。⛔ 依赖 `ImageGen` 工具，工具不可用时停止并告知用户 |
 | **AI 生图 / 生视频 / 品牌资产** | 先读 `references/miora/creative-core.md`（环境护栏 + 家族底座），再按 `references/miora/{brand,image,video}/` 领域文档走。⛔ `miora_*` 工具不可用时立即停止并告知用户，不要伪造产物 |

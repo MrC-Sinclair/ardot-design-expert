@@ -51,6 +51,7 @@
 - UI/UX 设计
 - 设计稿转代码
 - 像素级走查
+- 图标套装：取源、双态配对、量化验收
 
 ## 试试这样问我
 
@@ -66,8 +67,8 @@ ardot-design-expert/
 ├── agents/ardot-design-expert.md   # 人设 / 提示词（Jax）
 ├── skills/ardot-design-assistant-local/  # 设计助理技能（自包含）
 │   ├── SKILL.md                    # 主入口：可移植性说明 / 通道探测 / 五处纠正 / 宿主注入加载门 / 工作流 / 硬规则
-│   ├── scripts/                    # 直播海报风格目录拉取脚本（Node ≥ 18，零本地依赖）
-│   └── references/                 # 57 份，全部随包提供
+│   ├── scripts/                    # 直播海报风格拉取（Node ≥ 18，零依赖）+ icon-audit.py（图标三项量化，需 Pillow）
+│   └── references/                 # 58 份，全部随包提供
 │       ├── 【核心规则】
 │       ├── spec-mode.md            # 🆕 无 Ardot MCP 时的规格交付（9 节结构 + 收尾三问）
 │       ├── design-mode-equivalents.md  # 🆕 无宿主指令块时，三块注入行为的等价判定 + "何时该问"边界
@@ -97,6 +98,9 @@ ardot-design-expert/
 │       ├── poster-multisize-pipeline.md # 🆕 多尺寸套图可执行产线（母版 + 图生图派生 + 回填 + 跨尺寸审计）
 │       ├── guidelines-logo.md     # 🆕 Logo 落地（⚠️ 非官方标准，官方 8 个 topic 无 logo）
 │       ├── livestream-poster/      # 🆕 直播海报（3 条风格工作流 + 自适应尺寸 + DSL 合成）
+│       ├── 【图标】
+│       ├── icon-production.md      # 🆕 图标取源与验收判据（⚠️ 非官方：fetch_guidelines 8 个 topic 无 icon）
+│       │                           #    源优先级 / 双态成对 / 描边→面性唯一做法 / 三指标阈值 / 反模式
 │       ├── 【类型指南】
 │       ├── guidelines-{landing-page,web-app,mobile-app,table,slides,code,tailwind}.md
 │       └── miora/                  # 🆕 AI 生成媒体（图片 / 视频 / 品牌资产）
