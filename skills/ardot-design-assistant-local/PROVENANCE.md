@@ -13,12 +13,12 @@
 | 项 | 值 |
 |---|---|
 | 上游族 | `ardot-design-core` · `ardot-ui-design` · `ardot-slides` · `ardot-poster` · `ardot-design-to-code` · `livestream-poster` · `design-router` · `miora-creative-core` · `miora-brand-design` · `miora-image-generation` · `miora-video-generation` |
-| 上游版本 | **5.8.3**（`ardot` 插件 + `skill-miora-*`） |
-| 读取路径（Windows） | `%USERPROFILE%/.workbuddy/plugins/cache/workbuddy-builtin/ardot/<ver>/skills/`；miora 在 `.../workbuddy-builtin/skill-miora-*/<ver>/` |
-| 读取路径（macOS） | `~/.workbuddy/plugins/cache/workbuddy-builtin/ardot/<ver>/skills/` |
-| 最近一次同步 | **2026-10-18**（对齐 5.8.3） |
+| 上游版本 | **5.12.3**（`ardot` 插件 + `workbuddy-creative`；5.8.x 时为 `skill-miora-*`） |
+| 读取路径（Windows） | `%USERPROFILE%/.workbuddy/plugins/cache/workbuddy-builtin/ardot/<ver>/skills/`；miora 在 `.../workbuddy-builtin/workbuddy-creative/<ver>/skills/miora-*/`（5.8.x 为 `.../skill-miora-*/<ver>/`） |
+| 读取路径（macOS） | `~/.workbuddy/plugins/cache/workbuddy-builtin/ardot/<ver>/skills/`；miora 在 `.../workbuddy-creative/<ver>/skills/miora-*/` |
+| 最近一次同步 | **2026-12-09**（复核 5.12.3：verbatim 规则无实质更新，仅修同步脚本的 Miora 路径；上次实同步 2026-10-18 对齐 5.8.3） |
 | 官方规则复核 | **2026-10-26**（`fetch_guidelines` 8 个 topic 逐个拉取比对，见 §三 D） |
-| 本地版本 | **1.8.5**（2026-11-04） |
+| 本地版本 | **1.8.6**（2026-12-09） |
 | 同步方式 | `bash tools/sync-check.sh`（在仓库根目录执行，自动解析最新版本目录） |
 
 > ⚠️ **上游结构在 5.8.x 变了**：ardot 技能族不再放在
@@ -26,6 +26,21 @@
 > 目录为 `<cache>/ardot/<version>/skills/`；miora 四个技能各自是独立插件
 > （`skill-miora-creative-core` / `-brand-design` / `-image-generation` / `-video-generation`）。
 > 旧路径下现在只剩办公类技能，**别再对着旧路径做同步**。
+>
+> ⚠️ **5.11.x 起 Miora 又变了**：四个技能已并入 `workbuddy-creative/<ver>/skills/miora-*/`，
+> 不再是独立插件。上面这段只描述 5.8.x 当时的情况；当前路径以 §一 表格为准。
+
+---
+
+> 📌 **2026-12-09 复核 5.12.3（本地 1.8.6）**：从 5.8.3 到 5.12.3 跨四个版本，但
+> `bash tools/sync-check.sh` 实测 **10 个 verbatim 文件仅有 1 处 2 行差异**，且该差异是本包
+> 主动把 `ardot-design-core SKILL.md` 改写为「本包 SKILL.md」，属本地化而非上游更新。
+> 逐章节比对 fork 文件时，**必须用规范化引号后再比**：官方用弯引号 `“”`、本包用直引号 `""`，
+> 直接按标题文本比会误报 `Avoid Generic "AI Slop" Design` 与 `Visual Rhythm & Section Alternation`
+> 两节缺失——实际本包 `guidelines-landing-page.md` §219/§230 已有且正文逐字一致，勿重复并入。
+> 另两处官方标题 `Working with Design Styles`（仅指向 shared-styles，本包有对应文件）与
+> `Ask User Confirmation (Gated)`（本包 1.7.2 有意放宽为「无 AskUserQuestion 也从默认结构先出」）
+> 均为等价或有意分叉，**本次不作合并**。
 
 ---
 
@@ -38,6 +53,7 @@
 | **路径占位符 `{SKILL_ROOT}`** | 领域技能用 `{SKILL_ROOT}/references/…` 引用自身文件 | 本包统一写 `references/…`（相对本 SKILL.md） |
 | **校验哲学转向 `capture_layout` 优先** | 截图降级为「稀缺的、仅视觉」资源，≤2 次/区块 | 已并入 `design-rules.md`，且保留本包更严的 T2b token 读回档 |
 | **`G()` 收紧为 placeholder-only** | 真图改为「生图 → `register_assets` → PUT → `upload_images`」 | 已全量改写（SKILL.md + 5 份 reference），并写进回归自检 |
+| **5.11.x 起 Miora 路径再变** | 四个 Miora 技能从独立插件 `skill-miora-*/<ver>/` 并入 `workbuddy-creative/<ver>/skills/miora-*/` | `tools/sync-check.sh` 已改为新路径优先、老路径兜底（1.8.6）。旧脚本会把 15 个 Miora 文件全误报为「缺文件」 |
 
 ---
 

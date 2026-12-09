@@ -12,10 +12,11 @@
 #   FORK-MANUAL-MERGE  本包改过               → 必须人工看 diff
 #   LOCAL-ONLY         本包独有，上游没有     → 忽略
 #
-# 上游结构（5.8.x 起，与 5.7 及更早不同）：
+# 上游结构（5.11.x 起，与 5.8.x 及更早不同）：
 #   <cache>/ardot/<ver>/skills/{ardot-design-core,ardot-ui-design,ardot-slides,
 #                               ardot-poster,ardot-design-to-code,livestream-poster,design-router}
-#   <cache>/skill-miora-creative-core/<ver>/   （brand / image / video 各自独立一个）
+#   <cache>/workbuddy-creative/<ver>/skills/miora-{creative-core,brand-design,image-generation,video-generation}/
+#   5.8.x 时 Miora 是四个独立插件 <cache>/skill-miora-*/<ver>/，脚本对两种布局都做了兼容。
 #   旧安装目录 resources/plugins/workbuddy-builtin/skills/ 已不再承载 ardot 族。
 
 set -uo pipefail
@@ -44,10 +45,20 @@ if [ ! -d "${ARDOT_UPSTREAM:-/nonexistent}" ]; then
   done
 fi
 
-M_CORE="$(latest "$CACHE/skill-miora-creative-core")"
-M_BRAND="$(latest "$CACHE/skill-miora-brand-design")"
-M_IMAGE="$(latest "$CACHE/skill-miora-image-generation")"
-M_VIDEO="$(latest "$CACHE/skill-miora-video-generation")"
+# 5.11.x 起四个 Miora 技能并入 workbuddy-creative/<ver>/skills/；5.8.x 仍是四个独立插件。
+# 新路径优先，老路径兜底 —— 两种布局下四个技能必须同时命中，避免混用导致部分文件误报缺失。
+MIORA_NEW="$(latest "$CACHE/workbuddy-creative")/skills"
+if [ -d "$MIORA_NEW/miora-creative-core" ]; then
+  M_CORE="$MIORA_NEW/miora-creative-core"
+  M_BRAND="$MIORA_NEW/miora-brand-design"
+  M_IMAGE="$MIORA_NEW/miora-image-generation"
+  M_VIDEO="$MIORA_NEW/miora-video-generation"
+else
+  M_CORE="$(latest "$CACHE/skill-miora-creative-core")"
+  M_BRAND="$(latest "$CACHE/skill-miora-brand-design")"
+  M_IMAGE="$(latest "$CACHE/skill-miora-image-generation")"
+  M_VIDEO="$(latest "$CACHE/skill-miora-video-generation")"
+fi
 
 if [ ! -d "${ARDOT_UPSTREAM:-/nonexistent}" ]; then
   echo "❌ 上游 ardot 技能族路径不存在：${ARDOT_UPSTREAM:-<未解析>}"

@@ -13,10 +13,10 @@ description: |
   Triggers 覆盖中英文口语化表达。所有画布操作必须经过 ardot MCP 工具。
   本 skill 自带全部规则与工作流，不依赖任何外部 skill，可在任意支持 MCP 的 IDE 中独立运行。
 metadata:
-  version: "1.8.5"
+  version: "1.8.6"
   author: Sinclair
   license: MIT
-  upstream: "WorkBuddy built-in design skills 5.8.3（2026-10-18 对齐）"
+  upstream: "WorkBuddy built-in design skills 5.12.3（2026-12-09 复核，规则无实质更新）"
   portability: "自包含。已在多个支持 MCP 的 IDE 中验证；MCP 通道名以运行时探测为准，不写死。"
 ---
 
