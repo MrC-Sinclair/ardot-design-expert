@@ -13,7 +13,7 @@ description: |
   Triggers 覆盖中英文口语化表达。所有画布操作必须经过 ardot MCP 工具。
   本 skill 自带全部规则与工作流，不依赖任何外部 skill，可在任意支持 MCP 的 IDE 中独立运行。
 metadata:
-  version: "1.8.7"
+  version: "1.8.8"
   author: Sinclair
   license: MIT
   upstream: "WorkBuddy built-in design skills 5.12.3（2026-12-09 复核，规则无实质更新）"
@@ -151,6 +151,7 @@ metadata:
 | `references/style-guide-tags.md` | `search_style_guide` 的**英文关键词灵感库**（按轴分组）。选词前读它，别凭空编 |
 | `references/style-lexicon.md` | **风格词典**：20 个风格的「中文名 → 英文检索词 → 三条硬特征 → 配色取向 → 适用产品」+ 产品类型反查 + L1–L4 分层 + **4 个高频风格的 token 兜底**（极简 / 杂志排版 / 液态玻璃 / 新粗野）。用户说不清要什么风格时，先用它收敛到一个 L2 主风格，再取英文词去检索 |
 | `references/anti-ai-slop-checklist.md` | **去 AI 味观感判据**：换 App 测试 + 三大来源（无品牌风格 / 均匀填满 / 缺视觉检查）+ 五维度约束句式 + 参考拆解 10 组模板。走查已有稿（`design-review-workflow.md` §2）或无画布出规格（`spec-mode.md` 第 4/9 节）时加载 |
+| `references/canvas-expression-limits.md` | **画布表达边界与 C2D 排查线索**：坐标基准 / 字形冒充图标 / 图片染色 / 细描边 / 文本截断 / 截图缓存。坐标与 flexbox 以 `design-rules.md` 为准；后三条能力限制标「案例报告、未实测」，**仅作排查线索**，不得当能力结论或验收依据 |
 | `references/effects-guide.md` | 复合视觉效果配方：玻璃拟态 / 霓虹发光 / 金属 / 渐变描边 / 虹彩 / 新拟态。**动手画之前必读**（参数格式与常规预期不同） |
 | `references/ardot-schema.md` | 节点属性 schema（Node Types / Property Mixins / Node→Mixin 组合 / 属性默认值省略优化） |
 | `references/design-mode-equivalents.md` | **无宿主指令块时的行为等价物**：`<ardot_file_directive>` / `<ardot_image_gen>` / `<ardot_design_style>` 三块的默认判定表、"何时才该问用户"的边界。**注入缺失时必读** |
@@ -454,8 +455,8 @@ metadata:
 | 设计 → 前端代码 | `references/design-to-code-workflow.md` |
 | 代码还原设计稿的还原度评审 | `references/code-review-workflow.md` 模式 A |
 | 设计稿对齐真实代码（改设计贴代码） | `references/code-review-workflow.md` 模式 B |
-| 设计稿质量评审（审**设计稿本身**） | `references/design-review-workflow.md`；观感层（模板化 / 均匀填满 / 完成度）按该流程 §2「三点五」引 `references/anti-ai-slop-checklist.md` |
-| **去 AI 味 / 一眼 AI / 设计不像人做的 / 参考图拆解成约束** | `references/anti-ai-slop-checklist.md`：换 App 测试 → 三大来源 → 五维度约束句式 → 参考拆解 10 组模板。可与走查 / 改版 / Spec Mode 叠加 |
+| 设计稿质量评审 / **去 AI 味 / 一眼 AI / 设计不像人做的 / 参考图拆解成约束** | `references/design-review-workflow.md`；观感层（模板化 / 均匀填满 / 完成度）按该流程 §2「三点五」引 `references/anti-ai-slop-checklist.md`（换 App 测试 → 三大来源 → 五维度 → 参考拆解 10 组模板）。可与改版 / Spec Mode 叠加 |
+| 代码复原成设计稿 / C2D / 老项目只剩代码 / 设计稿和线上不一致 | 先读 `references/design-rules.md`（坐标、flexbox、属性 schema）；`references/canvas-expression-limits.md` 仅作**排查线索**——其中图片染色 / 细描边 / 文本截断三条标「案例报告、未实测」，不得当能力结论或验收依据 |
 | **改版 / 现代化 / 翻新（已有设计稿）** | `references/redesign-protocol.md`。⛔ **先判三模式**（绿地 / 保留式 / 推翻式），判不出就问一句，别默认推翻；⛔ 未审计不许动手 |
 | **图标套装 / 图标家族 / 线性图标 / 面性图标** | 硬门：先 Read `references/icon-production.md`（取源优先级 → 选中态信号 → 三指标量化验收）。⛔ 不许凭记忆写 path，不许把描边膨胀当实心版；交付前跑 `scripts/icon-audit.py`，把外框 / 墨量 / 中心三项数字贴出来 |
 | **通用海报 / 封面 / banner** | `references/guidelines-poster.md`（画布内可编辑交付物） |

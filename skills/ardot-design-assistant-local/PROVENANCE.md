@@ -18,7 +18,7 @@
 | 读取路径（macOS） | `~/.workbuddy/plugins/cache/workbuddy-builtin/ardot/<ver>/skills/`；miora 在 `.../workbuddy-creative/<ver>/skills/miora-*/` |
 | 最近一次同步 | **2026-12-09**（复核 5.12.3：verbatim 规则无实质更新，仅修同步脚本的 Miora 路径；上次实同步 2026-10-18 对齐 5.8.3） |
 | 官方规则复核 | **2026-10-26**（`fetch_guidelines` 8 个 topic 逐个拉取比对，见 §三 D） |
-| 本地版本 | **1.8.7**（2026-12-11） |
+| 本地版本 | **1.8.8**（2026-12-11） |
 | 同步方式 | `bash tools/sync-check.sh`（在仓库根目录执行，自动解析最新版本目录） |
 
 > ⚠️ **上游结构在 5.8.x 变了**：ardot 技能族不再放在
@@ -122,6 +122,8 @@
 |---|---|
 | `references/design-review-workflow.md` | 设计稿**本身**质量走查（6 维评分卡 + P0–P2）；**1.7.0 加硬指标计数**（破折号 / 眉标 / 中文空话）；1.8.7 加 §2「三点五」观感层入口 |
 | `references/anti-ai-slop-checklist.md` | **1.8.7 新增**：去 AI 味观感判据——换 App 测试 / 三大来源 / 五维度约束句式 / 参考拆解 10 组模板。素材为 Ardot 直播《有审美的设计·去 AI 味实战》，已改写为可判定条目并加品牌色例外；与 `design-review-workflow.md` 数值判据、`style-guide.md` §9 词表互补不冲突 |
+| `references/canvas-expression-limits.md` | **1.8.8 新增**：画布表达边界与 C2D 风险清单（坐标基准 / 字形冒充图标 / 图片染色 / 细描边 / 文本截断 / 截图缓存 + 验证动作与降级路径）。素材为公众号案例《把老代码"画"回 Ardot 画布》（@岳漪凡），能力限制均标「案例报告、须实测」，**不替代** `design-rules.md` 事实来源。1.8.8 另给 `code-review-workflow.md` 模式 B 加偏差归因前置检查 |
+| `references/spec-mode.md` | 画布不可用时的规格交付；1.8.7 加观感项；**1.8.8 加 §一·五 规格深度分流**（标准化页面压篇幅不减节、不动三问）+ §六 规范分层（通用规格 vs 场景专项规则，同一问题第 3 次出现即固化） |
 | `references/redesign-protocol.md` | **改版协议**：绿地 / 保留式 / 推翻式三模式、动手前审计、保留红线、7 级现代化杠杆、样板确认、对账验收 |
 | `references/code-review-workflow.md` | 设计↔代码**双向**校对（模式 A 还原度 / 模式 B 反向对齐） |
 | `references/slides-agent-teams-workflow.md` | 幻灯片 Agent Teams 协作流程（多 agent，质量更高） |
