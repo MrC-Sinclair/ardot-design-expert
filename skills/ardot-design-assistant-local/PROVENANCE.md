@@ -18,7 +18,7 @@
 | 读取路径（macOS） | `~/.workbuddy/plugins/cache/workbuddy-builtin/ardot/<ver>/skills/`；miora 在 `.../workbuddy-creative/<ver>/skills/miora-*/` |
 | 最近一次同步 | **2026-12-09**（复核 5.12.3：verbatim 规则无实质更新，仅修同步脚本的 Miora 路径；上次实同步 2026-10-18 对齐 5.8.3） |
 | 官方规则复核 | **2026-10-26**（`fetch_guidelines` 8 个 topic 逐个拉取比对，见 §三 D） |
-| 本地版本 | **1.8.6**（2026-12-09） |
+| 本地版本 | **1.8.7**（2026-12-11） |
 | 同步方式 | `bash tools/sync-check.sh`（在仓库根目录执行，自动解析最新版本目录） |
 
 > ⚠️ **上游结构在 5.8.x 变了**：ardot 技能族不再放在
@@ -63,6 +63,7 @@
 > 已改名为 `overview.md` 并去掉 frontmatter —— 它们只是参考资料，不应被当成独立技能入口。
 > `sync-check.sh` 已移出技能目录到仓库 `tools/`，不再随包分发。
 > 新增 `references/spec-mode.md`（本地原创）：无 Ardot MCP 时交付 `DESIGN-SPEC.md` 并询问用户下一步。
+> 1.8.7 新增 `references/anti-ai-slop-checklist.md`（本地原创）：去 AI 味观感判据，供走查与规格模板共用。
 
 
 ### A. `verbatim` — 与上游逐字节一致（上游改动会覆盖回来）
@@ -119,7 +120,8 @@
 
 | 文件 | 用途 |
 |---|---|
-| `references/design-review-workflow.md` | 设计稿**本身**质量走查（6 维评分卡 + P0–P2）；**1.7.0 加硬指标计数**（破折号 / 眉标 / 中文空话） |
+| `references/design-review-workflow.md` | 设计稿**本身**质量走查（6 维评分卡 + P0–P2）；**1.7.0 加硬指标计数**（破折号 / 眉标 / 中文空话）；1.8.7 加 §2「三点五」观感层入口 |
+| `references/anti-ai-slop-checklist.md` | **1.8.7 新增**：去 AI 味观感判据——换 App 测试 / 三大来源 / 五维度约束句式 / 参考拆解 10 组模板。素材为 Ardot 直播《有审美的设计·去 AI 味实战》，已改写为可判定条目并加品牌色例外；与 `design-review-workflow.md` 数值判据、`style-guide.md` §9 词表互补不冲突 |
 | `references/redesign-protocol.md` | **改版协议**：绿地 / 保留式 / 推翻式三模式、动手前审计、保留红线、7 级现代化杠杆、样板确认、对账验收 |
 | `references/code-review-workflow.md` | 设计↔代码**双向**校对（模式 A 还原度 / 模式 B 反向对齐） |
 | `references/slides-agent-teams-workflow.md` | 幻灯片 Agent Teams 协作流程（多 agent，质量更高） |
