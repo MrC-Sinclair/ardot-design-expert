@@ -491,6 +491,21 @@ card=I("parent", {
 })
 ```
 
+## Semantic Grouping / 语义分组
+
+A **semantic unit** — nodes that must move / resize / hide **together** as one object — MUST be built as one container frame, with its parts inserted **into** that frame. Never leave a unit's parts as siblings directly under the section frame.
+
+Typical units: avatar + badge / initial text; button + icon + label; card + title + body; nav item + icon + label.
+
+**Exempt — keep flat** if any of these holds:
+- The nodes are independent siblings that merely happen to align (logo / nav / avatar in a top bar) — equal hierarchy is correct here.
+- A child needs `fill_container` or absolute positioning relative to an **ancestor** — re-parenting would break the layout contract.
+- Grouping adds a nesting level with no semantic identity (pure decoration, a lone text node).
+
+**Verify**: after a section is built, `batch_read({readDepth: 3})` and confirm each unit's children share one `parentId`. Scattered parts are a **structural defect**, not a style nit — fix in the same pass.
+
+> Source: local rule (2026-12-14), added after a real `.ardot` file showed an avatar's label text placed under the top bar with a fully flat layer tree. Upstream `ardot-design-core` has no general grouping rule — only scenario-specific ones (e.g. table `Table → Row → Cell → Content`). This rule fills that gap; it does not replace any upstream rule.
+
 ## Property Quick Reference
 
 ### Common Mistakes

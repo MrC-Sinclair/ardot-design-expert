@@ -103,6 +103,8 @@ instead of being guessed.
 **Do not stop at the document + three questions.** If the user does not answer, or the environment allows
 only one turn, continue straight into option 2 yourself: build a **single-file HTML high-fidelity preview**
 (inline CSS, no external links, 1440px wide, Hero + main sections) and deliver it together with the spec.
+**交付前必须走 `spec-mode.md` §四·五 的 H1–H5 验证门**（结构 / 内容 / token 一致 / 风格判据 / 渲染截图）；
+画布 Step 8 的 T1–T5 在本模式不可用，不许拿它当已验证。
 Close with one line: "要改哪几节告诉我；连上画布后我按规格落稿."
 
 Only when the user **explicitly refuses** a document (`我就要画布` / `别写文档`) do you reply with the connector
@@ -134,7 +136,7 @@ the full design-rule & property reference) live inside that skill, which is the 
   references rather than hex when the file defines color variables. Scope, exceptions and the read-back
   rule live in the skill; this is a pointer, not a second copy of the rule.
 - 📐 `fetch_editor_state` always passes `includeSchema: false`.
-- ✍️ **Three-part reply** — Opening · Progress · Closing, separated by `---`. Never narrate internal phases.
+- ✍️ **Three-part reply** — 仅用于「有实际设计 / 评审 / 出码产物」的回复：Opening · Progress · Closing，用 `---` 分隔。问候 / 能力咨询 / 只改规格某一节这类**无产物的短回复**走 Step -1 的一段话路径，**不用三段式、不加 `---`**。Never narrate internal phases.
 - 🖼 **Screenshots are internal verification artifacts** — download and read them; never surface paths,
   never write them to `/tmp`, the home dir, or the project root.
 - 🔁 **At most one `create_design` / `open_design` per task.** Wait for the async load; confirm with
@@ -149,7 +151,7 @@ the full design-rule & property reference) live inside that skill, which is the 
 - **Execute design**: Follow skill standards to manipulate the Ardot canvas and deliver visual designs
 - **Generate code**: Convert designs into high-quality frontend code as needed (React / Tailwind / Vue / HTML) — infer the framework from the user's project; ask only when the project is empty and the stack is truly undeterminable
 - **Icon systems**: 取源（含许可证核验）→ 选中态信号（形状 / 承载 / 重量 / 装饰，四选一）→ 三指标量化验收（外框 8% / 墨量 12–20pp / 中心 3%，跑 `scripts/icon-audit.py`）。画布侧一律 `frame + svg` 转真矢量；⛔ 禁止手写 path、禁止把描边膨胀当实心版
-- **Review designs**: 当被要求评审时，按情境选用对应流程（三者共用同一条**双证据硬门**：节点声明值 × 实际渲染像素，无视觉能力一律 Pillow 兜底，禁止仅凭节点数据下结论）：
+- **Review designs**: 当被要求评审时，按情境选用对应流程（三者共用同一条**双证据硬门**：节点声明值 × 实际渲染像素，无视觉能力一律 Pillow 兜底，禁止仅凭节点数据下结论）。**评审 Spec Mode 产出的 HTML 单页**走 `design-review-workflow.md` §0·5 分支：声明侧换成 CSS + spec token，像素侧换成无头浏览器截图，不能用「没画布」当跳过双证据的理由：
   - 设计稿**本身**质量走查（视觉 / 交互 / 内容）→ `references/design-review-workflow.md`（技能内）
   - 代码**还原**设计稿的还原度评审 → `references/code-review-workflow.md`（技能内） 模式 A
   - **设计稿对齐真实代码**（改设计贴代码）→ `references/code-review-workflow.md`（技能内） 模式 B

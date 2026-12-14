@@ -13,7 +13,7 @@ description: |
   Triggers 覆盖中英文口语化表达。所有画布操作必须经过 ardot MCP 工具。
   本 skill 自带全部规则与工作流，不依赖任何外部 skill，可在任意支持 MCP 的 IDE 中独立运行。
 metadata:
-  version: "1.8.9"
+  version: "1.8.14"
   author: Sinclair
   license: MIT
   upstream: "WorkBuddy built-in design skills 5.12.3（2026-12-09 复核，规则无实质更新）"
@@ -24,35 +24,27 @@ metadata:
 
 在 `.ardot` 文件上完成设计任务的标准工作流。所有画布操作必须走 ardot MCP 工具。
 
-## 可移植性说明（先读）
+## 可移植性（先读）
 
 本 skill **自包含**：全部规则、schema、工作流、类型指南都在 `references/` 里，不依赖任何外部技能。
 
-| 运行环境 | 差异 | 本 skill 的行为 |
-|---|---|---|
-| **其他 IDE**（Cursor / Claude Code / Cline 等） | 无内置技能、无指令块；Ardot MCP 需自行连接 | 连上走本文件全部流程；没连上走 Spec Mode（文末） |
-| **WorkBuddy · 日常办公 / 代码开发模式** | Ardot MCP 可能未注入 | 按下面「通道与能力探测」判定；拿不到画布工具则进入 **Spec Mode**（出规格文档，见文末） |
-| **宿主已注入同源设计技能** | 会额外提供一套设计规则与领域指南 | **执行下面的「宿主注入加载门」**：只读本包独有/更严格的部分，跳过内容重叠的文件 |
+- **其他 IDE**（Cursor / Claude Code / Cline 等）：Ardot MCP 需自行连接 → 连上走本文件全部流程，没连上走 Spec Mode（文末）。
+- **WorkBuddy · 日常办公 / 代码开发模式**：Ardot MCP 可能未注入 → 按下面「通道与能力探测」判定，拿不到画布工具则进 Spec Mode。
+- **宿主已注入 `ardot-design-core`** → 执行下面的**宿主注入加载门**。
+
+> 三类环境的差异对照、各环境已知坑：`references/environment-matrix.md` §4。
 
 ### 宿主注入加载门（同源技能同时在场时必读）
 
-宿主可能注入一套设计核心技能 + 领域技能，它与本包部分 reference **内容重叠**（另有若干仅差本地化路径改写）。
+宿主可能注入一套设计核心技能 + 领域技能，与本包部分 reference **内容重叠**。
 两套同时进上下文会导致规则打架（模型看到"两套都说对"）并白烧 100KB+ 上下文。
-宿主还可能提供只做家族分诊的路由技能——它与本文件「家族分诊」一节等价，**不需要读**。
+宿主若提供只做家族分诊的路由技能，它与本文件「家族分诊」一节等价，**不需要读**。
 
-**判定与处置**：
+1. **未注入**（其他 IDE / 其他模式）→ 按本文件「Reference Files」正常加载全部所需 reference。
+2. **已注入** → **只读本包分叉部分**：重叠的用宿主版本，本包独有 / 更严格的照读——漏读会丢规则。
+3. 重叠文件**冲突时一律以本包为准**（本包规则更严格，且已修正若干失效写法）。规则源新增内容不会自动进来；维护者按仓库内 `PROVENANCE.md` 合并（`bash tools/sync-check.sh` 检测漂移）。
 
-1. 检查是否已注入 `ardot-design-core`（宿主指令块或已加载技能列表中出现它）。
-2. **未注入**（其他 IDE / 其他模式）→ 按本文件「Reference Files」正常加载全部所需 reference。
-3. **已注入** → 执行**跳过清单**，只读本包分叉部分：
-
-| 可跳过（内容重叠，用宿主版本即可） | 仍须读本包（本包独有/更严格，**跳过会丢规则**） |
-|---|---|
-| `ardot-schema.md` · `effects-guide.md` · `apply-variables-tool-usage.md` · `guidelines-web-app.md` · `guidelines-mobile-app.md` · `guidelines-table.md` · `guidelines-slides.md` · `guidelines-code.md` · `guidelines-tailwind.md` · `extract-style-guide-from-web.md` · `references/miora/**` | **`design-rules.md`**（本地扩充 40KB + wrap 网格 + 空区/阻断性缺陷规则）· **`design-variables.md`**（Bind Before Build + 读回口径）· **`style-guide.md`**（字体回退）· **`component-instance.md`** · **`shared-styles.md`** · **`batch-edit-tool-usage.md`**（`G()` placeholder-only）· **`ardot-workflow.md`** · **`slides-workflow.md`**（Research 门）· **`design-to-code-workflow.md`** · **`guidelines-landing-page.md`**（Section Selection 硬门）· **`guidelines-poster.md`**（1.6.4 起为分叉：§8 多尺寸 + §8.3 ImageGen 改写，宿主那份仍是失效的 `text_to_image` 链路）· **`design-mode-equivalents.md`** · **`poster-multisize-pipeline.md`** · **`guidelines-logo.md`** · **`design-review-workflow.md`** · **`code-review-workflow.md`** · **`slides-agent-teams-workflow.md`** · **`style-guide-tags.md`** |
-
-> ⚠️ 重叠文件**冲突时一律以本包为准**——本包规则更严格，且已修正若干失效写法。
-> 规则源的新增内容不会自动进来；维护者按仓库内的 `PROVENANCE.md` 合并（`bash tools/sync-check.sh` 检测漂移）。
-
+> **跳过清单的两张明细表**（哪些可跳过 / 哪些必须读）见 `references/environment-matrix.md` §1。
 > 宿主可能预置一些结论（指令块），见「宿主注入指令块」——**出现就服从，没出现也不影响本流程**。
 
 ---
@@ -104,15 +96,16 @@ metadata:
 
 | # | 错误写法 | ✅ 正确 |
 |---|---|---|
-| 1 | `G(node, "stock", ...)` / `G(node, "ai", ...)` / "`G()` 支持 `"ai"` 与 `"placeholder"` 两种模式" | `G()` **只接受 `"placeholder"`**（灰底 + 短标签占位块，prompt 写 **≤20 字符短标签**，用用户语言），**没有 `stock`，也没有 `ai`**。`batch_edit` 的 MCP schema 里 `type` 的枚举**只有 `"placeholder"` 这一个值**，服务端写死，补不了。真实图片走**生图 → 上传 → 绑定 fill** 三步：`ImageGen` 或 `mcp-miora` 出图 → `register_assets` 取 `uploadUrl` → HTTP PUT 上传 → `upload_images([{nodeId, filePath: downloadUrl}])` |
-| 2 | `capture_screenshot({ screenShotDir: "..." })` | 当前 MCP **没有** `screenShotDir` 参数，只有 `fileUrl` + `nodeIds`。截图由工具返回可下载 URL，**下载并 Read 图片**才叫视觉验证；不要把截图写到磁盘任何目录 |
+| 1 | `G(node, "stock", ...)` / `G(node, "ai", ...)` / "`G()` 支持两种模式" | `G()` **只接受 `"placeholder"`**（灰底 + 短标签占位块，prompt ≤20 字符，用户语言）。**没有 `stock`，也没有 `ai`**——schema 枚举服务端写死补不了。真图走**生图 → `register_assets` → PUT → `upload_images` 绑 fill** |
+| 2 | `capture_screenshot({ screenShotDir })` | 当前 MCP **没有** `screenShotDir`，只有 `fileUrl` + `nodeIds`。截图返回可下载 URL，**下载并 Read 图片**才叫视觉验证；不要写到磁盘任何目录 |
 | 3 | 一次 `batch_edit` 塞满整页 | 每批 ≤ 25 ops，按逻辑区块拆 |
-| 4 | `text_to_image(...)` / `edit_image(...)`，或"按 `ardot-poster` SKILL Step 5 出多尺寸母版" | **这两条链路都跑不通**：`text_to_image` / `edit_image` 在本通道**不是可调用工具**；`ardot-poster` SKILL 的「Step 5」**在任何环境都不存在**（上游 `skill-ardot-poster` 插件里没有这个 Step）。**官方 `posters` 规范 §8.3 原文写的就是这条失效链路**，照抄必然失败。多尺寸真图改走 `ImageGen`：一张母版 → 每尺寸 `ImageGen({image1: 母版, ...})` 派生 → `register_assets` → PUT → `upload_images`。可执行步骤见 `references/poster-multisize-pipeline.md` |
-| 5 | 直接把 `fetch_guidelines` 返回的正文当执行稿照抄 | 官方原文**仍带失效示例**（如 `landing-page` 里的 `G(hero, "ai", ...)`、用 G 搜 Unsplash 图库）。`fetch_guidelines` 与本地 `guidelines-*.md` 冲突时**以本地工作副本为准**（工作副本已把失效段替换为可执行链路）。官方原文只作 diff 基线（快照在仓库 `tools/official/`，不随包分发） |
+| 4 | `text_to_image` / `edit_image` / "按 `ardot-poster` Step 5 出多尺寸母版" | 本通道**均不存在**（`ardot-poster` 上游无此 Step，**官方 `posters` §8.3 原文写的就是这条失效链路**）。多尺寸走 `ImageGen` 母版派生，步骤见 `references/poster-multisize-pipeline.md` |
+| 5 | 照抄 `fetch_guidelines` 返回的正文 | 官方原文**仍带失效示例**（`G(hero,"ai",...)`、用 G 搜 Unsplash）。与本地 `guidelines-*.md` 冲突时**以本地工作副本为准**；官方原文只作 diff 基线（`tools/official/`，不随包分发） |
 
-**ardot MCP 中不存在、禁止调用的工具**：`fetch_style_guide`、`fetch_style_guide_tags`、
-`scan_all_unique_properties`、`substitute_all_matching_properties`。
-（需要风格关键词灵感时，读本地 `references/style-guide-tags.md`，不要用不存在的工具。）
+⛔ **不存在的工具，禁止调用**：`fetch_style_guide`、`fetch_style_guide_tags`、`scan_all_unique_properties`、`substitute_all_matching_properties`。
+（要风格关键词灵感时读 `references/style-guide-tags.md`。）
+
+> 每条的上游出处、完整实测表述：`references/environment-matrix.md` §3。
 
 ---
 
@@ -120,21 +113,17 @@ metadata:
 
 | 指令块 | 行为 |
 |---|---|
-| `<ardot_file_directive action="create">` | 首个画布动作**只发一次** `create_design`，然后继续。严禁二次调用"确认是否建成功" |
+| `<ardot_file_directive action="create">` | 首个画布动作**只发一次** `create_design`，然后继续；严禁二次调用"确认是否建成功" |
 | `<ardot_file_directive action="open">` | **只发一次** `open_design(fileUrl/ID)`，然后继续 |
-| `<ardot_file_directive action="ambiguous">` | 用户用了"创建 / 做一个"但**没有设计意图**（如"建个 CNB issue"）。**不要**建文件，先问用户确认 |
-| `<ardot_image_gen mode="ai">` | 本任务图片走**真图**：`ImageGen` / `mcp-miora` 出图 → `register_assets` → PUT 上传 → `upload_images` 绑定 fill（成品 / 交付稿） |
-| `<ardot_image_gen mode="placeholder">` | 本任务所有图片用 `G(node, "placeholder", "<短标签>")`（草稿 / 线框，不消耗生图预算） |
-| `<ardot_design_style>` 风格模板 | 按注入说明拉取模板 md 作为视觉基底，**跳过** Step 4（`search_style_guide` / `build_style_guide`）；用户另有明确风格约束时，用用户约束覆盖冲突维度 |
+| `<ardot_file_directive action="ambiguous">` | 用户说"创建 / 做一个"但**没有设计意图**（如"建个 CNB issue"）→ **不建文件**，先问 |
+| `<ardot_image_gen mode="ai">` | 走**真图**：生图 → `register_assets` → PUT → `upload_images` 绑 fill（成品 / 交付稿） |
+| `<ardot_image_gen mode="placeholder">` | 一律 `G(node, "placeholder", "<短标签>")`（草稿 / 线框，不消耗生图预算） |
+| `<ardot_design_style>` 风格模板 | 按注入说明拉模板 md 作视觉基底，**跳过** Step 4；用户另有明确风格约束时用用户约束覆盖冲突维度 |
 
-> ⛔ **同一个任务最多一次 `create_design` 或 `open_design`。** 调用即视为已创建 / 已打开。
-> 文件异步加载：调用后**等待**就绪再发其他 MCP 调用，不要与读操作并发。
-> 确认文件 / 取 fileId 用 `fetch_file_info`，不是再调一次 create / open。
-> 新建的空文件根 PageID 为 `0:1`，此时跳过 `fetch_editor_state`（无内容可读）。
+> ⛔ **同一任务最多一次 `create_design` 或 `open_design`**，调用即视为已完成，之后等就绪再发其他 MCP 调用（不与读操作并发）。
+> 取 fileId 用 `fetch_file_info`，不是再调一次 create / open。新建的空文件根 PageID 为 `0:1`，此时跳过 `fetch_editor_state`。
 
-**没有注入时**（其他 IDE / 日常办公 / 代码开发模式）**不等于每步都要问用户**：
-三个块的默认判定、以及"什么情况下才该问"的边界，见 `references/design-mode-equivalents.md`。
-该文件是注入块的等价物——行为一致，只是结论由本 skill 自己推。
+**没有注入时**（其他 IDE / 日常办公 / 代码开发模式）**不等于每步都要问用户**——三块的默认判定与"什么情况下才该问"的边界见 `references/design-mode-equivalents.md`（注入块的等价物：行为一致，结论由本 skill 自推）。
 
 ---
 
@@ -147,7 +136,7 @@ metadata:
 | File | When to load |
 |------|--------------|
 | `references/design-rules.md` | **唯一事实来源** — 编辑原则、坐标、flexbox、文本、组件、颜色、变量、共享样式、表格、图片、效果、SVG、属性 schema、排障、生成后校验、⛔ Forbidden Patterns |
-| `references/style-guide.md` | 视觉风格哲学 — 排版 / 配色 / 布局 / 表面处理 / 方差等级 / 反 AI 套路 / Bento 网格 / 创意弹药库 |
+| `references/style-guide.md` | 视觉风格哲学 — 排版 / 配色 / 布局 / 表面处理 / 方差等级 / 反 AI 套路 / Bento 网格 / 创意弹药库。**Spec Mode 必读**（写规格第 4/5/9 节及单轮续做 HTML 前，见 `spec-mode.md` §二.7），与评审侧 `design-review-workflow.md` §2 同源 |
 | `references/style-guide-tags.md` | `search_style_guide` 的**英文关键词灵感库**（按轴分组）。选词前读它，别凭空编 |
 | `references/style-lexicon.md` | **风格词典**：20 个风格的「中文名 → 英文检索词 → 三条硬特征 → 配色取向 → 适用产品」+ 产品类型反查 + L1–L4 分层 + **4 个高频风格的 token 兜底**（极简 / 杂志排版 / 液态玻璃 / 新粗野）。用户说不清要什么风格时，先用它收敛到一个 L2 主风格，再取英文词去检索 |
 | `references/anti-ai-slop-checklist.md` | **去 AI 味观感判据**：换 App 测试 + 三大来源（无品牌风格 / 均匀填满 / 缺视觉检查）+ 五维度约束句式 + 参考拆解 10 组模板。走查已有稿（`design-review-workflow.md` §2）或无画布出规格（`spec-mode.md` 第 4/9 节）时加载 |
@@ -177,9 +166,9 @@ metadata:
 | `references/design-to-code-workflow.md` | 设计 → 前端代码（含 Phase 0 平台澄清、导出、映射、本地预览、双证据终验） |
 | `references/extract-style-guide-from-web.md` | 网站 → 设计指南提取 |
 | `references/code-review-workflow.md` | 设计↔代码**双向**校对：**模式 A** 代码→设计稿 还原度评审 + **模式 B** 设计稿→代码 反向对齐（双证据硬门） |
-| `references/design-review-workflow.md` | 设计稿**本身**质量走查（6 维评分卡 + 硬指标计数 + WCAG 对比度 + 状态机） |
+| `references/design-review-workflow.md` | 设计稿**本身**质量走查（6 维评分卡 + 硬指标计数 + WCAG 对比度 + 状态机）。**含 HTML 单页评审分支**（§0·5：无画布时用 CSS 声明 + spec token 与无头浏览器截图凑齐双证据，不靠裸眼查源码） |
 | `references/redesign-protocol.md` | **改版 / 现代化 / 翻新存量稿**：三模式判定 → 动手前审计 → 保留红线 → 7 级现代化杠杆（一次一级）→ 样板确认 → 对账验收 |
-| `references/spec-mode.md` | **画布不可用时的规格交付**：9 节文档结构 + 收尾三问 + 质量门（无 Ardot MCP 时必读） |
+| `references/spec-mode.md` | **画布不可用时的规格交付**：9 节文档结构 + 收尾三问 + 质量门 + **§四·五 HTML 单页 H1–H5 交付验证门**（无 Ardot MCP 时必读；单轮续做 HTML 时必须走完 H1–H5 才能交付） |
 
 ### 类型指南
 
@@ -222,11 +211,9 @@ metadata:
 | 还要能改的设计稿（活字、可重排、可出码） | **Ardot 家族** | 见上文「类型指南」 |
 | 成品像素，直接发布不复改 | **Miora 家族** | 见上文「生成媒体」 |
 | 视频 / 动效 | **Miora 家族**（永远） | Ardot 无视频能力 |
-| 信号不明 | **问一句** | 猜错= 白烧生成费或交付不可用文件 |
+| 信号不明 | **问一句** | 猜错 = 白烧生成费或交付不可用文件 |
 
-> `fetch_guidelines(topic: ...)`（topic：`table` / `landing-page` / `web-app` / `mobile-app` / `slides` /
-> `posters` / `code` / `tailwind`）是 Ardot 官方维护的规则源。**若该工具可用，它与本地 `guidelines-*.md`
-> 冲突时以 `fetch_guidelines` 为准**；工具不可用时直接用本地文件。
+> `fetch_guidelines` 可用时与本地 `guidelines-*.md` 的取用顺序，见上方「五处实测纠正」第 5 条——**以本地工作副本为准**。
 
 ---
 
@@ -363,7 +350,8 @@ metadata:
 > - **开** `resolveVariables: true` → 拿变量的**计算值**，用来和像素比对（这是双证据的声明侧）。
 > - **不传** → 拿原始引用 `$412:14`，用来确认到底**绑没绑**（这是 token 侧）。
 > 开着它读到的 hex 与字面量**完全同形**，因此永远不能用它判断绑定是否存在。
-> **无视觉能力时，像素一律用 `capture_screenshot` 导出 + Pillow 程序化取色兜底**（Pillow 未安装时先问用户能否安装；装不了就人工比对并标注「低置信度、未程序化验证」，不要声称已核对像素）。
+> **无视觉能力时，像素一律用 `capture_screenshot` 导出 + Pillow 程序化取色兜底**（Pillow 未安装时，交互场景先问用户能否安装；单轮 / 无法追问见下条）。
+> **单轮 / 无法追问时的默认分支**：⛔ 不许卡在"等用户同意装依赖"上。本机已装 Pillow，或当前环境允许安装且属常规依赖（Pillow），**直接装 / 直接用并按本节跑程序化取色**——真跑了取色就可以声称「已程序化像素验证」。没装且装不了，才走人工比对 + 低置信度标注并继续交付，在交付说明里写一句「未做程序化像素验证」。⛔ 只有没跑取色的分支才不许声称已核对；跑过的照实写，不要一律标低置信度。
 > 禁止仅凭节点数据下结论——变量未生效、字体回退、父级 `clipsContent` / 透明度叠加，都会导致
 > 「声明正常、渲染错误」。只采到单源须显式标注「低置信度、视觉未验证」。
 
@@ -407,6 +395,7 @@ metadata:
     或写字面量并在交付说明里列出"哪几处没有 token"。**禁止为了合规臆造 variableId**。
 - 📐 **`fetch_editor_state` 必须传 `includeSchema: false`**，避免巨型响应。
 - ✍️ **三段式回复**：Opening · Progress · Closing，用 `---` 分隔。不要对用户说"阶段 1/2/3"这类内部措辞。
+  **作用域**：仅用于有实际设计 / 评审 / 出码产物的回复。问候 / 能力咨询 / "你能做什么"这类**无产物短回复**走 Step -1 的一段话路径，不用三段式、不加 `---`——本条不覆盖 Step -1。
 - 🖼 **截图是内部验证产物**：下载并 Read，不向用户暴露路径，不写入 `/tmp`、家目录、项目根目录。
 - 🚧 **两族不混用（硬门）**：
   - **Ardot 任务**（交付 `.ardot` 设计稿）→ ⛔ 禁止调用 Miora 的**画布交付**工具 `miora_write_canvas` / `miora_open_canvas`，也不得把成品挪到 `.miora` 板子上。
@@ -435,6 +424,8 @@ metadata:
 | emoji | 文本节点只放纯文本；图标单独做 SVG frame | 用 emoji / Unicode 符号当图标 |
 | 变量绑定 | 文件有对应 token 时必须绑：`$<variableId>`（如 `$357:1`）或 `$:<SetName>:<VariableName>`（如 `$:Semantic:bg-color`），同一文件二选一；写之前先 `fetch_variables` | `#xxxxxx` 字面量（`effects` 阴影色除外）/ `$primary-color` 这类写法 / 两种寻址混用 |
 | 节点命名 | 每个新建 / 复制节点都有有意义的 `name` | 无名节点 |
+| 语义分组 | 需一起移动/缩放/隐藏的语义单元（头像+文字、按钮+图标+文案、卡片+标题+正文）建一个容器 frame 并把部件插进去；按 `design-rules.md` §Semantic Grouping 的三条例外保持平铺 | 把语义单元拆成兄弟节点平铺在 section 下（头像文字挂到 top bar）|
+| 多端一致性 | 同一产品做 Web + 移动端（或多尺寸）时，**先定一次**主指标（判据见 `spec-mode.md` §三.2）；各端自由改摆放（列数 / 折叠 / 下沉 / 断点重排 / 换承载形态），主次偏移要留一句理由 | 各端各自另立主指标（Web 主指标=异常待处理、移动端=在线车辆）/ 主次偏移说不出理由 |
 | 批量提交 | 每批 `batch_edit` ≤ 25 ops，按逻辑区块拆 | 单批塞满整页 |
 | 复制后代 | 用 C() 的 `descendants` 改复制出的后代 | 对复制出的后代直接 U()（ID 已变） |
 | 校验参数 | `capture_screenshot` 传 `fileUrl` + `nodeIds`（单次 ≤ 10）；`capture_layout` 必带 `parentId` | 用不存在的 `screenShotDir` |
@@ -513,8 +504,9 @@ metadata:
 画布通道探测全部失败时，**不要空手结束**。按 `references/spec-mode.md` 交付一份规格文档：
 
 1. 一句话说明现状（用户语言）：`未检测到 Ardot MCP，本次先交付规格文档（DESIGN-SPEC.md），不占用画布。`
-2. 按 spec-mode 的固定 9 节写 `DESIGN-SPEC.md` 到用户工作目录（用户指定路径优先）。
+2. 按 spec-mode 的固定 9 节写 `DESIGN-SPEC.md` 到用户工作目录（用户指定路径优先）；写第 4/5/9 节及单轮续做 HTML 前先读 `style-guide.md`（§二.7）。
 3. 用 `AskUserQuestion` 给出三个选项：连接 MCP 后落画布 / 基于规格出 HTML 预览 / 先改规格（无该工具时用普通提问列 1/2/3）。
+4. 单轮 / 用户不回答 → 直接按选项 2 出 HTML，**交付前走 §四·五 的 H1–H5 验证门**，写完不等于交付。
 
 ⛔ 禁止：声称已在画布完成、编造截图路径、用"请先安装"一句话打发用户。
 ⛔ 例外：用户明确拒绝文档（「我就要画布」「别写文档」）时，才原样输出下面提示并停止。

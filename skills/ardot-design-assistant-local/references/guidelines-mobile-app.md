@@ -45,6 +45,15 @@ The wrapper provides:
 3. Supporting content: secondary modules, help text, empty states, legal microcopy
 4. Floating actions (optional): FAB or sticky CTA (only if it doesn't fight bottom navigation)
 
+> **本地补充 · 首屏放什么，看它是否承载本屏主任务（硬判据）**
+> 决定谁进首屏，只问一句：**这一屏用户是来干什么的**。先分清是「来处理」（运维 / 后台 / 工单 / 审批）还是「来消费」（内容 / 媒体 / 信息流 / 展示），再判每块的地位——两种场景的首屏答案不一样，不预设哪种为先。
+> - **判据**：这块承载本屏主任务 → 进首屏并靠前；不承载 → 下沉。**块大 / 颜色重 / 有图，都不构成优先理由。**
+> - **占位块（地图 / 图片 / 视频容器）按同一判据分两种**：它就是主内容时（导航地图、播放器、商品主图）是首屏主体；它只是"稍后再看"的附属视图时，下沉到主内容之后，不要让它把可操作列表挤出折叠线。
+> - **自检**：拿掉这块，用户是否仍能完成本屏的活儿？能，且它不是主内容 → 下沉。
+> - 与本节末 `DON'T cram multiple competing sections above the fold` 不重复：那条讲「别塞太多」，本条讲「塞不下时按什么判」。
+>
+> 案例（非判据）：运营监控类首屏把「地图区域（占位）」置于「异常事件（17 件待处理）」之上，唯一的可操作列表被挤到折叠线以下。
+
 ### Rules
 - One primary intent per screen. Everything else is subordinate.
 - Strong hierarchy: the first 1–2 elements must explain "where am I" + "what can I do here".

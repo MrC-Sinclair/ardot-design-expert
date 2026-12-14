@@ -38,6 +38,8 @@ A poster output is **invalid** and must be redone if it contains any of:
 - More than 4 distinct colors (gradients between two role-colors count as one).
 - Full-canvas content with no negative space breathing room.
 - Critical text baked into a raster image (title/date/CTA must be live type).
+- QR / scan code below the size floor in §0.7.
+- A hero visual that is bare geometry posing as finished art, or an unlabeled placeholder (§0.8).
 
 ## 0.4 PRE-DRAW CHECKLIST (must complete before placing the first element)
 
@@ -69,11 +71,13 @@ After the final `batch_edit`, run this audit and fix any failure before reportin
 4. Confirm exactly one hero (the largest visual mass dominates by ≥ 4× over the next element).
 5. Confirm meta/footer block is grouped (proximity), not scattered.
 6. Confirm at least one edge has a margin ≥ 4% of the shorter canvas side.
-7. If **any** check fails: fix with `batch_edit` (resize up to ≥ 28, cut content, regroup). Do not ship a poster that fails the audit. Do not argue that "it's stylistically intentional" — the floor is the floor.
+7. **Every QR / scan code on the canvas**: `batch_read` its rendered `width` / `height` and report the number. Portrait & square ≥ 200 px, landscape ≥ 120 px (§0.7). Measuring the wrapper frame instead of the code node does not count.
+8. **Every hero visual**: is it real art, or a placeholder? If placeholder — confirm the label says "待补" / "placeholder", and confirm the delivery message carries a usable image prompt (§0.8). Geometry posing as the hero fails this check.
+9. If **any** check fails: fix with `batch_edit` (resize up to ≥ 28, cut content, regroup). Do not ship a poster that fails the audit. Do not argue that "it's stylistically intentional" — the floor is the floor.
 
 ## 0.6 HIGH-RISK PATTERNS TO BLOCK PROACTIVELY
 
-The following are the most common ways AI-generated posters violate the 28 px floor. Treat each as a tripwire — if you find yourself about to do one, stop.
+The following are the most common ways AI-generated posters break the hard constraints in §0.1–§0.3 (font floor, QR floor, fake hero). Treat each as a tripwire — if you find yourself about to do one, stop.
 
 | Tripwire | Why it happens | Correct response |
 |---|---|---|
@@ -86,6 +90,42 @@ The following are the most common ways AI-generated posters violate the 28 px fl
 | "Long subtitle that doesn't fit at 56 px" | AI shrinks subtitle to 22–26 px | Cut subtitle words, or break to 2 lines, or drop subtitle |
 | "Small caps section label tracked out" | Tracking gives illusion of size, AI sets fontSize to 18 | Tracking is independent of fontSize; floor still 28 |
 | "Small canvas (e.g. 800×1200) so 'everything scaled down'" | AI applies ratio to the whole type system | Floor is absolute pixels, not ratio. See §0.2 |
+| "QR squeezed into the footer corner at 60×60" | Footer is the tightest band, and a QR reads as fine print | Keep the code ≥ 120 (landscape) / ≥ 200 (portrait). Cut a footer line, not the code. See §0.7 |
+| "Hero area filled with three overlapping circles / a gradient blob" | No image on hand, geometry is the fastest way to fill the space | `G(node, "placeholder", "待补主视觉")` + write the image prompt into the delivery message. Never let geometry pass as the hero. See §0.8 |
+
+## 0.7 SCANNABLE CODE — MINIMUM SIZE
+
+> **本地新增（1.8.13）**：官方 `posters` 规范只有二维码**配文**的字号要求（§0.1 / §0.6），
+> 从未规定二维码**本身**多大。这是空白，不是模型能"凭审美"补上的东西——码小了就是扫不出来。
+> 作用域仅限海报 / 封面 / 电商主图这类**独立传播物**。落地页、App 界面里的二维码按通用组件尺寸走，不套本节。
+
+- 二维码 / 小程序码 / 条形码的**渲染短边**不得低于：
+  - **竖版 / 方形画布（P / S）：≥ 200 px**
+  - **横版画布（L）：≥ 120 px**
+- 这是**下限不是目标**：竖版典型 240–320 px，横版典型 160–200 px。
+- 量的是**码图像节点自身的 `width` / `height`**（`batch_read` 读渲染尺寸），不是它外层 frame，也不是装饰边框。放大在一个小框里、被 frame 裁掉，等于没放大。
+- 版面挤不下时，砍掉一行页脚文字 / 去掉一句配文，**不要缩码**。码小于下限 = 海报报废重做（§0.3）。
+- 没有真实码时（用户没提供）：可以用占位块，但必须按 §0.8 标为占位并写明「待替换二维码」，不得静默交付一个看起来像码的图案。
+
+## 0.8 PLACEHOLDER HERO — LABEL IT, DON'T FAKE IT
+
+> **本地新增（1.8.13）**：规则可以要求"主视觉要有记忆点"吗？不能——那是创意，靠模型。
+> 但规则能管住一件模型确实会做错的事：**没有素材时，用几何形冒充主视觉，还不告诉用户**。
+> 本节只管"如实标注"，不管"好不好看"。
+
+- 主视觉（hero visual）拿不到真图时（生图工具不可用 / 用户没给素材 / 生成失败），**必须**用
+  `G(node, "placeholder", "<短标签>")` 明示占位，标签写清"待补主视觉"（≤20 字符，用用户语言）。
+- ⛔ **不许用几何形冒充主视觉**：矩形 / 圆 / 三角 / 纯渐变色块 / 几个几何形的组合，
+  不得作为 hero 交付，也不得命名为 `Hero Visual` / `主视觉` / `Key Visual` 让人误以为已完成。
+  几何形可以当**版式骨架**（占住位置、定好构图），但它必须一眼看出是空位，而不是一张"极简风主视觉"。
+- 占位时**必须同时给出可直接生图的提示词**，写在交付说明里（`G()` 标签装不下）：
+  ```
+  主视觉提示词：<主体 + 构图/机位 + 光线 + 与 §2.3 三个角色色绑定的配色 + 目标宽高比>
+  ```
+- 自检口径：用户看到这张图，能否在 10 秒内判断「这不是成品，我要补一张主视觉，提示词已经在手边」？
+  答不出 = 这条不合格。
+- 与 `design-rules.md` §Images 的关系：那里说"生图不可用时用 `GRADIENT_LINEAR` 作占位"，
+  指的是 **UI 区块占位**，不是海报主视觉；即便在 UI 里用渐变占位，也不得声称它是成品图。
 
 # 1. CORE DESIGN PHILOSOPHY
 

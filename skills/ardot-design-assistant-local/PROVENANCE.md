@@ -18,7 +18,7 @@
 | 读取路径（macOS） | `~/.workbuddy/plugins/cache/workbuddy-builtin/ardot/<ver>/skills/`；miora 在 `.../workbuddy-creative/<ver>/skills/miora-*/` |
 | 最近一次同步 | **2026-12-09**（复核 5.12.3：verbatim 规则无实质更新，仅修同步脚本的 Miora 路径；上次实同步 2026-10-18 对齐 5.8.3） |
 | 官方规则复核 | **2026-10-26**（`fetch_guidelines` 8 个 topic 逐个拉取比对，见 §三 D） |
-| 本地版本 | **1.8.9**（2026-12-12） |
+| 本地版本 | **1.8.14**（2026-12-14） |
 | 同步方式 | `bash tools/sync-check.sh`（在仓库根目录执行，自动解析最新版本目录） |
 
 > ⚠️ **上游结构在 5.8.x 变了**：ardot 技能族不再放在
@@ -41,6 +41,26 @@
 > 另两处官方标题 `Working with Design Styles`（仅指向 shared-styles，本包有对应文件）与
 > `Ask User Confirmation (Gated)`（本包 1.7.2 有意放宽为「无 AskUserQuestion 也从默认结构先出」）
 > 均为等价或有意分叉，**本次不作合并**。
+
+> 📌 **复核 2026-12-14：1 条新增 / 0 条合并 / 冲突 0**。`design-rules.md` 新增 §Semantic Grouping（本地原创，硬规则）+ `SKILL.md` Essential Constraints 加「语义分组」行做路由入口。四项复核：①查重——`references/` 内无通用分组判据（仅表格 `Table→Row→Cell→Content` 场景层级），新规则显式声明不替代上游；②路由可达——SKILL 硬约束表已加入口，指向 `design-rules.md` §Semantic Grouping；③来源边界——源于真实 `.ardot` 文件问题，标注 local rule + 上游空白，非外部案例改写；④登记——B 表已更新。未升版本（规则增量，非发版）。
+
+> 📌 **复核 2026-12-14（第二批）：5 条规则缺口修复 / 0 条合并 / 冲突 0**。基于外部审计报告逐条核对后，只修文件里可直接定位、无争议的 5 条（三段式作用域 / Spec Mode→style-guide 路由 / 评审 HTML 分支 / Pillow 单轮默认分支 / HTML 交付验证门），报告里"某某场景执行了没有"这类运行观察无法从仓库核验，未据此改规则。
+> ①**查重**：三段式只在 `agents` + `SKILL.md` 各一处，未新增第三份；`style-guide.md` 判据不复制，只加入口与指针；HTML 双证据口径与 `code-review-workflow.md` 模式 B 同源（CSS 声明 + 渲染截图），不另立标准；Pillow 默认分支与 `code-review-workflow.md:171`、`icon-audit.py` 的降级口径一致，无冲突。
+> ②**路由可达**：新锚点 `spec-mode.md` §二.7 / §四·五、`design-review-workflow.md` §0·5 均已在 `SKILL.md` 的 Reference Files 表加入口，且 `agents` 的 Spec Mode 段落与 Review 段落各有一处指向；`grep -rn '§四·五\|§0·5\|§二.7'` 全命中。
+> ③**来源与边界**：5 条均为本地原创的**流程缺口修复**，非外部案例改写、不替代任何事实来源（`design-rules.md` / `style-guide.md` 仍是各自域内的事实来源）；无头浏览器命令为通用写法，不写本机绝对路径。报告的"图标阈值与红线互斥""表格四列不适用字体表""#6C5CE7 撞反默认紫"经核对不成立或未修，理由见本次交付说明。
+> ④**登记**：无新增 / 删除 reference，B/C 表文件行已按改动补注；版本号三处仍为 1.8.9（规则修复，非发版）。`references/` 下嵌套 SKILL.md 数 = 0。未升版本。
+
+> 📌 **复核 2026-12-14（第三批）：0 条新增 / 0 条合并 / 冲突 2，均已修**。同日两批改动自身引入的跨文件不一致：①`agents` 三段式作用域把无产物短回复指向 `Step 0`（确认文件就绪 / 会探测 MCP），而 `SKILL.md` 同一条指向 `Step -1`（意图分流、不探测）——已统一为 `Step -1`；②Pillow 单轮默认分支口径冲突——`SKILL.md` Step 8 写「两种走法都不许声称已程序化验证」（连真跑取色也否），`poster-multisize-pipeline.md` 写「本机装了就直接用」，且后者残留「一律标未程序化验证」旧文案——已统一为「装 / 跑过就照实写已验证，没装且装不了才标低置信度」。四项复核：①查重——未新增判据，只改既有条目；②路由可达——两处均为已登记入口内的措辞修正，无新锚点；③来源与边界——本地原创规则的自我纠错，不涉及上游 / 外部案例；④登记——无 reference 增删，版本号三处仍为 1.8.9（规则修复，非发版）。未升版本。
+
+> 📌 **复核 2026-12-14（1.8.10）：3 处增量 / 2 条规则新增 / 1 条合并 / 冲突 1，已修**。按维护者补丁清单核对：清单第 1 条（Spec Mode→style-guide 入口）与第 4 条（三段式作用域）本日第二 / 第三批已修，本次不重复动；第 2 / 3 条为真实缺口。改动：①`spec-mode.md` §四·五 H5 由单宽度 1440 扩为 **1440 + 390 双宽度渲染**，两次都查横向溢出 / 文字裁切；②`anti-ai-slop-checklist.md` §2 B 类新增 **B4 假趋势 / 等高柱**（P1）、**B5 容器撑高 / 缺空状态**（P2），补"图表起伏""列表空状态"两处观感空白；③`spec-mode.md` §三.9 验收清单加对应两条勾选项作生成侧入口；④§三.4「视觉方向」补一句先读 `style-guide.md` §2/§3/§9 的落点指针（§二.7 已有总则，此处只加执行点，不复制判据）。四项复核：①**查重 / 冲突**——B5 初稿定 P1，与 `design-review-workflow.md:184` P2「缺空状态设计」冲突，按本清单 §0「P 级与 design-review 一致」降为 P2 并在动作里注明，冲突 1 已修；B4 全库无同判据（`grep 等高\|趋势\|图表` 仅命中风格词典品类词），不重复；H5 双宽度与 §四 HTML 规格的 1440 基线 merge 为一条，不算新增宽度规则；style-guide 指针与 §二.7 同源。②**路由可达**——B4/B5 经 `spec-mode.md` §三.9 + `anti-ai-slop-checklist.md` §5「无画布出规格」双入口可达，评审侧走 `design-review-workflow.md` §2；新增指针在 §三.4 文内，无需新注册。③**来源与边界**——两条均为本地原创观感判据，源于本次实测暴露的空白，不替代 `design-rules.md`（尺寸 / `hug_contents` 技术口径）与 `style-guide.md`（视觉事实来源）；B5 的 `hug_contents` 引自既有规则，不另造参数；图标阈值与「不许生成几何」红线互斥问题按用户决定缓议，未动。④**登记**——无 reference 增删，C 表 `anti-ai-slop-checklist.md` 与 `spec-mode.md` 行已补注；版本号三处同步升至 **1.8.10**（含新增规则的补丁版）；`references/` 下嵌套 SKILL.md 数 = 0。
+
+> 📌 **复核 2026-12-14（1.8.11）：3 处措辞修订 / 0 条新增 / 0 条合并 / 冲突 0，互斥已解**。承接 1.8.10 记录里"缓议、未动"的图标互斥问题：维护者确认后按上轮给出的三处改法执行，只改措辞、不动架构。①`icon-production.md` §0 红线 1 由「几何不许生成」精确为「**几何不许从零生成**」——禁的是凭记忆写 `d` / 凭空造几何，明确取源后整体缩放 / viewBox 对齐 / `stroke-width` 适配属合法适配；②§6 三指标表加「**阈值不过的出口**」——按 §2 换源优先级（换库 / 换语义 / 统一单一来源），⛔ 不许改 path 硬凑，换源仍不达标就如实标失败；③§9 交付清单补「未达标已换源并记录原因」勾选项。四项复核：①**查重 / 冲突**——改后红线 1 与 `design-rules.md:465`「Copy from a verified source, then adapt stroke-width」口径一致（原文引用核对无误），与 §2 取源优先级、§6 阈值表无重复判据；三处措辞互相引用（§0↔§6↔§9）不矛盾。②**路由可达**——`icon-production.md` 在 `SKILL.md` 有 5 处入口（Reference Files 表 / Step 2 必读 / 任务路由 / 图标套装硬门 / 代码内联图标），本轮无新锚点。③**来源与边界**——本地原创规则的自我纠错，红线仍为本地原创（上游 8 个 topic 无 icon），未引入外部依赖、不替代 `design-rules.md`（画布插入语法）与 `style-guide.md`。④**登记**——无 reference 增删，C 表 `icon-production.md` 行已补注 1.8.11；版本号三处同步升至 **1.8.11**；`references/` 下嵌套 SKILL.md 数 = 0。
+
+> 📌 **复核 2026-12-14（1.8.13）：2 条新增 / 0 条合并 / 冲突 1（已在文内加边界句解决）**。依据三轮海报实测的归因结论，**只补规则库里真正缺失的空白，不补"模型没执行"和"创意不够好"的项**。①**新增 §0.7 二维码最小尺寸**（竖版 / 方形 ≥ 200 px、横版 ≥ 120 px）——`grep 二维码|QR` 全库只有「QR 配文字号」，码本身尺寸确为零覆盖，上游 `posters` 原文亦无；同时明确量的是码图像节点渲染尺寸、挤不下时砍页脚不加缩码。②**新增 §0.8 占位主视觉标注**——生图不可用时必须 `G(…, "placeholder", "待补主视觉")` 且交付说明里附可直接生图的提示词，⛔ 不许用几何形 / 纯渐变块冒充 hero；只管「如实标注」，不管「好不好看」（创意不写规则）。执行入口三处：§0.3 硬禁各加 1 行、§0.5 收尾审计加第 7/8 项（原第 7 项顺延为 9）、§0.6 风险表加 2 行（QR 缩进页脚 / 几何填 hero）。四项复核：①**查重 / 冲突**——二维码尺寸全库零命中，非重复；占位做法 `poster-multisize-pipeline.md:283` 已有 `G(node,"placeholder","<≤20 字符>")`，本次**只补"必须附提示词 + 禁止几何冒充"缺的那半句**，不另立占位机制；与 `design-rules.md` §Images「生图不可用时用 `GRADIENT_LINEAR` 作占位」存在表面冲突（那条是 UI 区块占位），已在 §0.8 末条显式划界：UI 渐变占位仍合法，但海报 hero 不得用，且任何占位都不得声称是成品。**未新增的项及理由**：装饰小方块 / 线条穿字属既有规则（§1「Every element must justify its presence」+ §0.5 对齐审计）未执行，补规则无效；横图字号 < 28 待实测数字确认，规则已在 §0.1，不加新条；主视觉缺记忆点属创意范畴，规则写不出。②**路由可达**——`guidelines-poster.md` 在 `SKILL.md` 已有 4 处入口（Reference Files 表 / 任务路由 299 / 466 / 海报交付后动作 475 点名 §0.5），新增两节落在 §0 硬约束区与 §0.5 审计清单内，**无需新注册**；§0.1–§0.5 编号不变，既有外部引用（`poster-multisize-pipeline.md` 的 §0.1/§0.2/§0.5、`SKILL.md:475`）全部仍然有效。③**来源与边界**——两条均为本地原创，源于实测交付缺陷而非外部案例改写；不替代 `design-rules.md`（画布插入语法）与 `poster-multisize-pipeline.md`（多尺寸产线）。④**登记**——无 reference 增删，B 表 `guidelines-poster.md` 行已补注；版本号三处同步升至 **1.8.13**；`references/` 下嵌套 SKILL.md 数 = 0。
+
+> 📌 **复核 2026-12-14（1.8.14）：0 条规则新增 / 5 段压缩 / 冲突 1（已修）**。目的：给「每次必读的入口文件」瘦身，**不动判据、不加规则**。上一轮把「规则库只增不减是漂移根因」记进本文件后，本次是它的落地执行——搬迁而非新增。①**五段压缩**：`SKILL.md` 的可移植性说明（3 行环境表 → 3 条内联）、宿主注入加载门（含约 700 字符跳过清单大表 → 3 步判定 + 指针）、五处实测纠正（5 条完整实测表述 → 5 条结论 + 指针）、宿主注入指令块（6 条表保留，说明注释合并）、家族分诊（删掉与 Reference Files 重复的 `fetch_guidelines` 段）。**48397 → 45744 B，531 → 518 行**。②**明细落地**：新建 `references/environment-matrix.md`（§1 跳过清单两张表 / §2 指令块全表 / §3 五处纠正全文 / §4 环境对照），内容逐条搬迁、未改写语义。③**冲突 1 已修**：`SKILL.md` 家族分诊原写「`fetch_guidelines` 与本地 `guidelines-*.md` 冲突时**以 `fetch_guidelines` 为准**」，与同文件五处纠正第 5 条、Reference Files 末尾「**以本地工作副本为准**」方向相反——按既有裁决（工作副本已替换失效链路、官方原文只作 diff 基线）删掉该段，改为指向第 5 条。④**重复处置**：五处纠正第 3 条（每批 ≤25 ops）与 Essential Constraints 同条并存，判定为**不重复**（一处是错误写法对照、一处是硬约束），两处均保留。四项复核：①**查重**——五段明细搬迁前 `grep` 全库确认无第二份同判据；`environment-matrix.md` 不含任何新判据。②**路由可达**——`environment-matrix.md` 在 `SKILL.md` 有 3 处指针（§4 / §1 / §3 各一）；`slides-workflow.md:122` 引用的「宿主注入加载门」**标题保留未删**，交叉引用不断。③**来源与边界**——纯本地重组，不涉及上游同步；搬迁内容全部来自 1.8.13 的 `SKILL.md`，判据仍以 `SKILL.md` + `design-rules.md` 为准。④**登记**——C 表新增 `environment-matrix.md` 行，B 表 `SKILL.md` 行补注；版本号三处同步升至 **1.8.14**；`references/` 下嵌套 SKILL.md 数 = 0。
+>
+> ⚖️ **给下一位维护者的判据（本次确立）**：三次实测的共同规律是「规则写清楚的它基本都能做到（结构 / 取舍 / 配色约束 / 多尺寸一致），规则没写的全看模型自身审美与细心」。因此**看到单点不满意就直接加规则是错误的默认反应**——规则库只增不减会让每次加载变慢，而创意不会因此变好。加规则前先问三句：这是**空白**（全库零覆盖且可判定）吗？还是**已有规则没被执行**（该换更强模型 / 加强审计入口，不是加规则）？还是**审美问题**（规则写不出，不要写）？只有第一类才动 `references/`。
 
 ---
 
@@ -77,7 +97,6 @@
 | `references/apply-variables-tool-usage.md` | `ardot-design-core/tool-usage/apply-variables.md` |
 | `references/guidelines-code.md` | `ardot-design-to-code/references/guidelines-code.md` |
 | `references/guidelines-tailwind.md` | `ardot-design-to-code/references/guidelines-tailwind.md` |
-| `references/guidelines-mobile-app.md` | `ardot-ui-design/references/guidelines-mobile-app.md` |
 | `references/guidelines-table.md` | `ardot-ui-design/references/guidelines-table.md` |
 | `references/guidelines-web-app.md` | `ardot-ui-design/references/guidelines-web-app.md` |
 | `references/guidelines-slides.md` | `ardot-slides/references/guidelines-slides.md` |
@@ -96,7 +115,7 @@
 
 | 本包文件 | 上游来源 | 分叉内容 |
 |---|---|---|
-| `references/design-rules.md` | `ardot-design-core/rules/design-rules.md` | **本地扩充约 40KB**（组件属性定义 / 变体 / 组件属性绑定等章节为本地独有）；修正上游 `screenShotDir`、`G() "ai"/"stock"` 等失效参数。1.5.1 加 `Bind Before Build`、`T2b` 校验档；**1.6.0 并入上游 `layout:"wrap"` 卡片网格、截图稀缺原则、空区告警复核、阻断性缺陷不得当成功交付** |
+| `references/design-rules.md` | `ardot-design-core/rules/design-rules.md` | **本地扩充约 40KB**（组件属性定义 / 变体 / 组件属性绑定等章节为本地独有）；修正上游 `screenShotDir`、`G() "ai"/"stock"` 等失效参数。1.5.1 加 `Bind Before Build`、`T2b` 校验档；**1.6.0 并入上游 `layout:"wrap"` 卡片网格、截图稀缺原则、空区告警复核、阻断性缺陷不得当成功交付**；**2026-12-14 新增 §Semantic Grouping（本地原创）**：语义单元必须建成单一容器 frame、附三条例外与 `batch_read(readDepth:3)` 读回校验；源于真实 `.ardot` 文件头像文字平铺到 top bar。上游无通用分组规则（仅表格等场景硬层级），本条填空白、不替代上游 |
 | `references/style-guide.md` | `ardot-design-core/rules/style-guide.md` | 字体可用性回退（Inter 作兜底）、`G()` 枚举更正；**1.7.0 补 §9 破折号零容忍 + 中文 slop 词表 + 眉标预算** |
 | `references/shared-styles.md` | `ardot-design-core/func-rule/shared-styles/SKILL.md` | 去 frontmatter，正文一致 |
 | `references/component-instance.md` | `ardot-design-core/func-rule/component-instance/SKILL.md` | 小幅修订；1.6.0 补 `libraryKey` 不得传给 `open_design`/`create_design` |
@@ -106,8 +125,9 @@
 | `references/slides-workflow.md` | `ardot-slides/workflows/slides-workflow.md` | 流程细化；1.6.0 并入 **Phase 0.0 Research 门 / 0.2 研究执行 / `slide-research.md`** |
 | `references/design-to-code-workflow.md` | `ardot-design-to-code/workflows/design-to-code-workflow.md` | 流程细化（Phase 0 平台澄清、双证据终验）；1.6.0 补 `export_nodes` 路径保真、无预览能力时的降级 |
 | `references/guidelines-landing-page.md` | `ardot-ui-design/references/guidelines-landing-page.md` | `G()` 管线更正；1.6.0 并入 **Section Selection 硬门**；**1.7.0 补 Eyebrow Budget 硬门**；1.7.2 给 Brief Check 与 Section Selection 补「假设通行 / 无 AskUserQuestion 也从默认结构先出」出口 |
-| `references/guidelines-poster.md` | `ardot-poster/references/guidelines-poster.md` | **1.6.4 由 A 类移入**：本地旧稿只到 §7，**整段缺 §8 多尺寸一致性**，已补入；§8.3 依赖的 `text_to_image` / `edit_image` / `ardot-poster` SKILL 在本通道均不存在，改写为 ImageGen 产线并指向 `poster-multisize-pipeline.md` |
-| `SKILL.md` | —（本地原创） | 入口：MCP 探测、实测纠正、宿主指令块、分层校验、硬约束表、海报交付后动作 |
+| `references/guidelines-mobile-app.md` | `ardot-ui-design/references/guidelines-mobile-app.md` | **2026-12-14 由 A 类移入**：§2 Content stacking order 后加「首屏放什么，看它是否承载本屏主任务」硬判据（本地原创：先分「来处理」/「来消费」两种场景，占位块按同一判据分主内容 / 附属视图，附自检句与 `DON'T cram…above the fold` 的边界说明，案例降为脚注不计入判据），原文其余部分逐字节保持。上游若更新此文件，**必须人工合并**——直接覆盖会丢掉本条 |
+| `references/guidelines-poster.md` | `ardot-poster/references/guidelines-poster.md` | **1.6.4 由 A 类移入**：本地旧稿只到 §7，**整段缺 §8 多尺寸一致性**，已补入；§8.3 依赖的 `text_to_image` / `edit_image` / `ardot-poster` SKILL 在本通道均不存在，改写为 ImageGen 产线并指向 `poster-multisize-pipeline.md`。**1.8.13 新增 §0.7 二维码最小尺寸 + §0.8 占位主视觉标注**（本地原创，填上游空白：官方 `posters` 只规定二维码配文字号，未规定码本身多大），并在 §0.3 硬禁、§0.5 收尾审计、§0.6 风险表三处加执行入口；§0.6 引导句随之从「违反 28px」改为「违反 §0.1–§0.3」。上游若更新此文件，这三节须人工合并 |
+| `SKILL.md` | —（本地原创） | 入口：MCP 探测、实测纠正、宿主指令块、分层校验、硬约束表、海报交付后动作。**1.8.14 瘦身**：可移植性 / 加载门 / 五处纠正 / 宿主指令块 / 家族分诊五段压为判定句 + 指针，明细移入 `references/environment-matrix.md`（48397 → 45744 B，531 → 518 行）；同时修掉「`fetch_guidelines` 冲突时以官方为准」与五处纠正第 5 条 / Reference Files 末尾的**方向矛盾**（统一为以本地工作副本为准） |
 
 > **合并方向永远是「上游 → 本包」**：先看上游新增了什么，再决定是否并入本包。
 > 反向（本包 → 上游）不成立，因为上游不归我们改。
@@ -120,19 +140,20 @@
 
 | 文件 | 用途 |
 |---|---|
-| `references/design-review-workflow.md` | 设计稿**本身**质量走查（6 维评分卡 + P0–P2）；**1.7.0 加硬指标计数**（破折号 / 眉标 / 中文空话）；1.8.7 加 §2「三点五」观感层入口；**1.8.9 加分栏/表格列对齐硬门**——必须 `batch_read` 读表头与首行数据逐列 x/width 比对、报告给数字，⛔ 禁止 `capture_layout`/目测放行（2026-12-11 dashboard 实测：手算列宽分批建表头与数据行，CPU/内存列各差数像素，目测与 capture_layout 均放行） |
+| `references/design-review-workflow.md` | 设计稿**本身**质量走查（6 维评分卡 + P0–P2）；**1.7.0 加硬指标计数**（破折号 / 眉标 / 中文空话）；1.8.7 加 §2「三点五」观感层入口；**1.8.9 加分栏/表格列对齐硬门**——必须 `batch_read` 读表头与首行数据逐列 x/width 比对、报告给数字，⛔ 禁止 `capture_layout`/目测放行（2026-12-11 dashboard 实测：手算列宽分批建表头与数据行，CPU/内存列各差数像素，目测与 capture_layout 均放行）；**2026-12-14 加 §0·5 HTML 单页评审分支**——声明侧换成 CSS + spec token、像素侧换成无头浏览器截图，不用「没画布」跳过双证据 |
 | `references/anti-ai-slop-checklist.md` | **1.8.7 新增**：去 AI 味观感判据——换 App 测试 / 三大来源 / 五维度约束句式 / 参考拆解 10 组模板。素材为 Ardot 直播《有审美的设计·去 AI 味实战》，已改写为可判定条目并加品牌色例外；与 `design-review-workflow.md` 数值判据、`style-guide.md` §9 词表互补不冲突 |
 | `references/canvas-expression-limits.md` | **1.8.8 新增**：画布表达边界与 C2D 风险清单（坐标基准 / 字形冒充图标 / 图片染色 / 细描边 / 文本截断 / 截图缓存 + 验证动作与降级路径）。素材为公众号案例《把老代码"画"回 Ardot 画布》（@岳漪凡），能力限制均标「案例报告、须实测」，**不替代** `design-rules.md` 事实来源。1.8.8 另给 `code-review-workflow.md` 模式 B 加偏差归因前置检查 |
-| `references/spec-mode.md` | 画布不可用时的规格交付；1.8.7 加观感项；**1.8.8 加 §一·五 规格深度分流**（标准化页面压篇幅不减节、不动三问）+ §六 规范分层（通用规格 vs 场景专项规则，同一问题第 3 次出现即固化） |
+| `references/spec-mode.md` | 画布不可用时的规格交付；1.8.7 加观感项；**1.8.8 加 §一·五 规格深度分流**（标准化页面压篇幅不减节、不动三问）+ §六 规范分层（通用规格 vs 场景专项规则，同一问题第 3 次出现即固化）；**2026-12-14 加 §二.7（生成侧必读 style-guide，与评审侧同源）+ §四·五（单轮 HTML 交付 H1–H5 验证门）**；**2026-12-14 再加 §三.2「同一产品多端：主指标只定一次、主次可随端偏移」硬判据**（本地原创：主指标跨端必须同一件事，摆放与主次偏移自由但要留理由，案例降为脚注），并给硬规则 5「不塞代码」补单轮例外说明 |
 | `references/redesign-protocol.md` | **改版协议**：绿地 / 保留式 / 推翻式三模式、动手前审计、保留红线、7 级现代化杠杆、样板确认、对账验收 |
 | `references/code-review-workflow.md` | 设计↔代码**双向**校对（模式 A 还原度 / 模式 B 反向对齐） |
 | `references/slides-agent-teams-workflow.md` | 幻灯片 Agent Teams 协作流程（多 agent，质量更高） |
 | `references/style-guide-tags.md` | `search_style_guide` 英文关键词灵感库（替代不存在的 `fetch_style_guide_tags`） |
 | `references/style-lexicon.md` | **风格词典**：20 个风格的名称 / 英文检索词 / 硬特征 / 配色取向 / 适用产品 + 产品类型反查 + L1–L4 分层 + **4 个高频风格的 token 兜底**。素材为维护者本人整理的 21 条 UI 风格分类，已结构化并修正原文第 20 条与第 3 条重复的问题 |
 | `references/design-mode-equivalents.md` | **装配层等价物**：把 `ardot_file_directive` / `ardot_image_gen` / `ardot_design_style` 三个宿主注入块的默认行为，转写成可判定规则 + "何时才该问用户"的边界。宿主不注入时靠它保持行为一致 |
-| `references/poster-multisize-pipeline.md` | **海报多尺寸可执行产线**（替代官方 §8.3 的失效链路）：母版 → 图生图派生 → 逐张回填 → 跨尺寸审计 → 降级路径 |
+| `references/environment-matrix.md` | **1.8.14 新增（本地原创，纯搬迁不新增判据）**：`SKILL.md` 四节环境说明的明细存放处——§1 宿主注入跳过清单两张表（可跳过 / 仍须读）· §2 宿主注入指令块 6 条全表 + 单任务单次 create/open 约束 · §3 五处实测纠正完整表述 + 不存在工具清单 · §4 三类运行环境差异对照。目的：把「环境适配说明」从每次必读的入口文件移出，入口只留判定句与指针。**内容全部来自 1.8.13 的 `SKILL.md`，逐条搬迁、未改写语义**；规则判据本身仍在 `SKILL.md` 与 `design-rules.md`。本文件不含 frontmatter，不是独立技能入口 |
+| `references/poster-multisize-pipeline.md` | **海报多尺寸可执行产线**（替代官方 §8.3 的失效链路）：母版 → 图生图派生 → 逐张回填 → 跨尺寸审计 → 降级路径；**2026-12-14 补 Pillow 缺失时单轮默认分支**（不阻塞、降级标注，与 SKILL.md Step 8 对齐） |
 | `references/guidelines-logo.md` | Logo / 标识落地标准。⚠️ **非官方来源**——官方 8 个 topic 无 `logo`；含"无布尔运算 / 禁止凭记忆手写 path"能力边界 |
-| `references/icon-production.md` | **图标生产判据（1.8.0 新增 / 1.8.1–1.8.3 扩充）**：取源优先级 + 许可证核验 / **选中态信号四选一**（形状·承载·重量·装饰；硬约束只有"非颜色的第二信号"，对应 WCAG 1.4.1）/ 描边→面性的唯一合法做法 + 节点卫生 / 尺寸与光学（光学修正四则 · 模数制图网格 · 介质下限）/ 三指标量化阈值 / **SVG 结构卫生**（语义分组 · `id` 前缀防冲突 · `currentColor` · 无 `<text>` · 命名式）/ 反模式。⚠️ **非官方来源**——`fetch_guidelines` 8 个 topic 里没有 icon，上游不提供任何图标规则。1.8.1 的光学修正、节点卫生、模数网格、介质下限，取自品牌标志设计的通用方法论；1.8.2 的状态分层与 SVG 结构卫生，取自「图标设计师」专家（`icon-designer`）的人设规范；1.8.3 把"选中=实心"从硬规则降级为四选一，只保留"必须有非颜色第二信号"为硬约束（该条为本地原创，依据 WCAG 1.4.1）。三批均已按图标场景改写，未引入任何外部包或脚本依赖。**1.8.4 = 首次真画布实测后的更正**（在用户 `.ardot` 文件中插入测试图标 → 读回 → 导出 PNG → 跑审计 → 删除，原稿零改动）：①`fetch_file_info` 对不存在的文件也返回 success，不能当通道探针（改用 `fetch_editor_state`）；②同一组不能混放描边与面性双态，否则墨量极差必假警（实测同一枚圆 outline 20% / 粗描边 43% / 实心 80%）；③SVG 插入画布后元素 `id` 不保留，子节点名退化为 `Ellipse` / `Rectangle`。**1.8.5 = 把图标入口接到专家层**：`agents/ardot-design-expert.md` 的 description 触发词、Step 0 意图表、Responsibilities 三处补齐——此前只接了技能层（SKILL.md 五处），专家级 description 零次提及 icon，自动路由不会命中图标需求 |
+| `references/icon-production.md` | **图标生产判据（1.8.0 新增 / 1.8.1–1.8.3 扩充）**：取源优先级 + 许可证核验 / **选中态信号四选一**（形状·承载·重量·装饰；硬约束只有"非颜色的第二信号"，对应 WCAG 1.4.1）/ 描边→面性的唯一合法做法 + 节点卫生 / 尺寸与光学（光学修正四则 · 模数制图网格 · 介质下限）/ 三指标量化阈值 / **SVG 结构卫生**（语义分组 · `id` 前缀防冲突 · `currentColor` · 无 `<text>` · 命名式）/ 反模式。⚠️ **非官方来源**——`fetch_guidelines` 8 个 topic 里没有 icon，上游不提供任何图标规则。1.8.1 的光学修正、节点卫生、模数网格、介质下限，取自品牌标志设计的通用方法论；1.8.2 的状态分层与 SVG 结构卫生，取自「图标设计师」专家（`icon-designer`）的人设规范；1.8.3 把"选中=实心"从硬规则降级为四选一，只保留"必须有非颜色第二信号"为硬约束（该条为本地原创，依据 WCAG 1.4.1）。三批均已按图标场景改写，未引入任何外部包或脚本依赖。**1.8.4 = 首次真画布实测后的更正**（在用户 `.ardot` 文件中插入测试图标 → 读回 → 导出 PNG → 跑审计 → 删除，原稿零改动）：①`fetch_file_info` 对不存在的文件也返回 success，不能当通道探针（改用 `fetch_editor_state`）；②同一组不能混放描边与面性双态，否则墨量极差必假警（实测同一枚圆 outline 20% / 粗描边 43% / 实心 80%）；③SVG 插入画布后元素 `id` 不保留，子节点名退化为 `Ellipse` / `Rectangle`。**1.8.5 = 把图标入口接到专家层**：`agents/ardot-design-expert.md` 的 description 触发词、Step 0 意图表、Responsibilities 三处补齐——此前只接了技能层（SKILL.md 五处），专家级 description 零次提及 icon，自动路由不会命中图标需求。**1.8.11 = 解红线 1 与三指标阈值的互斥**：红线措辞精确为「几何不许从零生成」（禁凭记忆写 path / 凭空造几何），明确取源后整体缩放 / viewBox 对齐 / stroke-width 适配属合法适配、与 `design-rules.md` §Raw-code SVG 同口径；§6 增加阈值不过的换源出口、§9 交付清单补换源记录，消除"必须达标又不许改几何"的死局 |
 | `scripts/icon-audit.py` | **图标一致性审计（1.8.0 新增）**：量外框占比 / 墨迹覆盖率 / 视觉中心偏移，按 `icon-production.md` §6 的阈值判失败。仅依赖 Pillow，缺依赖时明确报错不伪造通过 |
 
 ### D. `snapshot` — 官方原文快照（仅作 diff 基线，**不执行、不随包分发**）

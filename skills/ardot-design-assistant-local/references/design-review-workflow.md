@@ -2,6 +2,7 @@
 
 交叉使用 Ardot 节点读取与截图能力，对设计稿**本身**做专业走查。所有结论必须可追溯到
 `batch_read` 节点数据、`capture_screenshot` 截图或 `capture_layout` 结构检测三者之一，杜绝「看起来」式主观臆断。
+**评审 HTML 单页时**，三者的等价物是 CSS 声明值 + spec token、无头浏览器截图、源码结构检查（见 §0·5）——同样杜绝裸眼臆断。
 
 ## 0. 前置
 
@@ -9,9 +10,25 @@
 - 用 `fetch_editor_state` 拿根 / 页面结构，确定评审范围（逐页或指定节点 id）。
 - `batch_read` 读取目标节点（`readDepth` 适中，`resolveInstances:true` 解析组件实例的语义 ID）。
 
+## 0·5 评审对象分流：画布稿 / HTML 单页
+
+`§0` 前置默认针对 `.ardot` 画布稿。**评审 Spec Mode 自己产出的 HTML 单页（或用户给的本地静态页面）时走下表右列**，不要因为「没有画布」就跳过双证据硬门：
+
+| 对象 | 声明侧证据 | 渲染侧证据 |
+|---|---|---|
+| `.ardot` 画布稿（默认） | `batch_read`（开 `resolveVariables`） | `capture_screenshot` → Read 图 / Pillow 取色 |
+| Spec Mode 的 HTML 单页 / 本地静态页面 | 源码 CSS 声明值 + `DESIGN-SPEC.md` §5 token 表 | 无头浏览器截图 → Read 图；无视觉能力时 Pillow 对截图取色 |
+
+HTML 分支执行要点：
+
+1. 先确认文件存在、单文件、无外链（按 `spec-mode.md` §四·五 的验证门自检）；本分支**没有** `batch_read` / `fetch_variables`。
+2. 渲染侧用本机无头浏览器出图，例如 `chrome --headless=new --disable-gpu --screenshot=<临时路径> --window-size=1440,900 "file:///<绝对路径>.html"`（Edge / Chromium 同参数）。截图写系统临时目录，不写项目根 / 家目录，不向用户暴露路径——与 SKILL.md「截图是内部验证产物」一致。
+3. 浏览器 / 视觉能力都不可用 → 标「低置信度、视觉未验证」，⛔ 不得写「截图已确认」。**不要靠查源码就宣称视觉达标**（这正是本分支最常见的假阳性）。
+4. 6 维评分卡、硬指标计数（破折号 / 眉标 / 中文空话）、WCAG 对比度、P0–P2 清单照常输出；报告里把「节点声明值」一栏换成 **CSS 声明值 + spec token 对照**，并注明证据来源类型，⛔ 不得混称 `batch_read`。
+
 ## 1. 数据获取与对齐
 
-> **双证据硬门（与 `code-review-workflow.md` 同标准）**：本流程所有「设计稿无问题 / 质量达标」结论，必须同时基于 ① `batch_read` 节点声明值（开启 `resolveVariables`）+ ② `capture_screenshot` 实际渲染像素。**无视觉能力时一律改用 Pillow 程序化取色兜底，禁止只报节点数据**。仅依赖截图肉眼、或仅依赖节点 JSON，均视为证据不足、不得下终论。像素与声明冲突时以像素为准；仅采到单源须显式标「低置信度」。
+> **双证据硬门（与 `code-review-workflow.md` 同标准）**：本流程所有「设计稿无问题 / 质量达标」结论，必须同时基于 ① `batch_read` 节点声明值（开启 `resolveVariables`）+ ② `capture_screenshot` 实际渲染像素；**HTML 分支为 ① CSS 声明值 + spec token、② 无头浏览器截图（见 §0·5）**。**无视觉能力时一律改用 Pillow 程序化取色兜底，禁止只报节点数据**。仅依赖截图肉眼、或仅依赖节点 JSON / CSS 源码，均视为证据不足、不得下终论。像素与声明冲突时以像素为准；仅采到单源须显式标「低置信度」。
 
 对每页 / 每区块：
 
