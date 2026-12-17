@@ -1,7 +1,7 @@
 # 画布表达边界与反向落地风险清单（Canvas Limits）
 
 > 定位：针对**代码 → 画布**（C2D / 老项目复原）场景的高频误用与验证动作。
-> 边界：不替代 `design-rules.md`（画布操作的唯一事实来源）。坐标、flexbox、属性 schema 一律以它为准；
+> 边界：不替代 `design-rules.md`（画布操作总纲）与 `ardot-schema.md`（属性 schema 的唯一事实来源）。坐标、flexbox 以 `design-rules.md` 为准，属性 schema 以 `ardot-schema.md` 为准；
 > 本文件只补"动手前该验什么、翻车后先查什么"，且每条都要求**实测验证**，不把外部案例当成平台硬规则。
 > 来源：Ardot 公众号案例《把老代码"画"回 Ardot 画布》（Flutter 能源管理 App，作者 @岳漪凡）踩坑六条，
 > 按本包口径改写；其中能力限制类结论**未经本包复测**，标为「案例报告」，使用前先小样验证。

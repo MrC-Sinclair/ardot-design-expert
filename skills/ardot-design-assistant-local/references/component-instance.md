@@ -29,6 +29,7 @@ Before inserting a component, inspect its root sizing, exposed properties, visib
 - **Semantic fit over coverage**: do not instance a Table, Picker, Card, or other component merely because it was returned by search. Use it only when its interaction and content model match the requested module.
 - **Preserve composite structure**: reuse the smallest complete component root; never use internal rows, columns, cells, items, or slots as standalone modules. Tables/DataGrids need headers, at least two columns, and data rows; otherwise use a list or fallback.
 - **Adaptive sizing**: use `fill_container` on parent-driven axes and `hug_contents` on content-driven axes. Preserve verified intrinsic/fixed variants, and update relevant nested wrappers when their fixed sizing causes clipping or artificial gaps.
+- **Audit before copying (or inheriting) a reference node**: before `C()`-ing a node as a template, `batch_read` it **without** `resolveVariables` and check whether its `fills` / `strokes` / `cornerRadius` are `$...` references or raw literals. A sample copied from a hardcoded board carries that technical debt with it — re-bind the copy instead of reproducing its hex values.
 
 Use `descendants` property to override the child nodes inside the component.
 ``` javascript

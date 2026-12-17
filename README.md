@@ -72,7 +72,7 @@ ardot-design-expert/
 │       ├── 【核心规则】
 │       ├── spec-mode.md            # 🆕 无 Ardot MCP 时的规格交付（9 节结构 + 收尾三问）
 │       ├── design-mode-equivalents.md  # 🆕 无宿主指令块时，三块注入行为的等价判定 + "何时该问"边界
-│       ├── design-rules.md         # 唯一事实来源：编辑原则 / 坐标 / flexbox / 组件 / 变量 / 共享样式 / 属性 schema / 排障 / ⛔ Forbidden Patterns
+│       ├── design-rules.md         # 画布操作总纲：编辑原则 / 坐标 / flexbox / 图标 / 表格 / 图片 / 效果 / 排障 / ⛔ Forbidden Patterns（组件·变量·样式·schema 只留指针）
 │       ├── style-guide.md          # 视觉风格哲学（反 AI 套路 / 三旋钮 / Bento / 破折号与眉标硬门）
 │       ├── style-lexicon.md        # 🆕 风格词典：20 个风格 → 英文检索词 / 硬特征 / 适用 + 4 个 token 兜底
 │       ├── style-guide-tags.md     # search_style_guide 英文关键词清单（fetch_style_guide_tags 工具不存在，读本地文件）

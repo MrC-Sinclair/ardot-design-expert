@@ -8,7 +8,7 @@
 4. `effects` 的阴影色不支持绑定，可保留字面量，但要在节点名或交付说明里标出。
 5. 参考节点上的字面量不得继承——同一个文件里可能既有 token 化的板子，也有全字面量的板子。
 
-> 完整规则与支持属性见 `design-rules.md` 的 `## Working with Design Variables`（唯一事实来源）。
+> 本文件是变量绑定的**唯一事实来源**（`design-rules.md` 只留指针）；`apply_variables` 工具参数另见 `apply-variables-tool-usage.md`。
 
 Bind reusable design tokens to node properties. References have two independent dimensions: **location** (local or team library) and **addressing** (name or GUID), producing four canonical forms:
 

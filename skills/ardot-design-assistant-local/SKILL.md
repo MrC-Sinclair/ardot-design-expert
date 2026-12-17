@@ -13,7 +13,7 @@ description: |
   Triggers 覆盖中英文口语化表达。所有画布操作必须经过 ardot MCP 工具。
   本 skill 自带全部规则与工作流，不依赖任何外部 skill，可在任意支持 MCP 的 IDE 中独立运行。
 metadata:
-  version: "1.8.15"
+  version: "1.8.19"
   author: Sinclair
   license: MIT
   upstream: "WorkBuddy built-in design skills 5.12.3（2026-12-09 复核，规则无实质更新）"
@@ -135,14 +135,14 @@ metadata:
 
 | File | When to load |
 |------|--------------|
-| `references/design-rules.md` | **唯一事实来源** — 编辑原则、坐标、flexbox、文本、组件、颜色、变量、共享样式、表格、图片、效果、SVG、属性 schema、排障、生成后校验、⛔ Forbidden Patterns |
+| `references/design-rules.md` | **画布操作总纲** — 编辑原则、坐标、flexbox、文本、颜色、图标 / SVG、表格、图片、效果、排障、生成后校验、⛔ Forbidden Patterns。组件 / 变量 / 共享样式 / 属性 schema 四题本文件只留指针，细则以对应专用 reference（`component-instance.md` / `design-variables.md` / `shared-styles.md` / `ardot-schema.md`）为唯一事实来源 |
 | `references/style-guide.md` | 视觉风格哲学 — 排版 / 配色 / 布局 / 表面处理 / 方差等级 / 反 AI 套路 / Bento 网格 / 创意弹药库。**Spec Mode 必读**（写规格第 4/5/9 节及单轮续做 HTML 前，见 `spec-mode.md` §二.7），与评审侧 `design-review-workflow.md` §2 同源 |
 | `references/style-guide-tags.md` | `search_style_guide` 的**英文关键词灵感库**（按轴分组）。选词前读它，别凭空编 |
 | `references/style-lexicon.md` | **风格词典**：20 个风格的「中文名 → 英文检索词 → 三条硬特征 → 配色取向 → 适用产品」+ 产品类型反查 + L1–L4 分层 + **4 个高频风格的 token 兜底**（极简 / 杂志排版 / 液态玻璃 / 新粗野）。用户说不清要什么风格时，先用它收敛到一个 L2 主风格，再取英文词去检索 |
 | `references/anti-ai-slop-checklist.md` | **去 AI 味观感判据**：换 App 测试 + 三大来源（无品牌风格 / 均匀填满 / 缺视觉检查）+ 五维度约束句式 + 参考拆解 10 组模板。走查已有稿（`design-review-workflow.md` §2）或无画布出规格（`spec-mode.md` 第 4/9 节）时加载 |
 | `references/canvas-expression-limits.md` | **画布表达边界与 C2D 排查线索**：坐标基准 / 字形冒充图标 / 图片染色 / 细描边 / 文本截断 / 截图缓存。坐标与 flexbox 以 `design-rules.md` 为准；后三条能力限制标「案例报告、未实测」，**仅作排查线索**，不得当能力结论或验收依据 |
 | `references/effects-guide.md` | 复合视觉效果配方：玻璃拟态 / 霓虹发光 / 金属 / 渐变描边 / 虹彩 / 新拟态。**动手画之前必读**（参数格式与常规预期不同） |
-| `references/ardot-schema.md` | 节点属性 schema（Node Types / Property Mixins / Node→Mixin 组合 / 属性默认值省略优化） |
+| `references/ardot-schema.md` | **属性 schema 唯一事实来源**：Node Types / Property Mixins / Node→Mixin 组合 / 属性默认值省略优化 |
 | `references/design-mode-equivalents.md` | **无宿主指令块时的行为等价物**：`<ardot_file_directive>` / `<ardot_image_gen>` / `<ardot_design_style>` 三块的默认判定表、"何时才该问用户"的边界。**注入缺失时必读** |
 
 ### 专项能力
@@ -168,6 +168,7 @@ metadata:
 | `references/code-review-workflow.md` | 设计↔代码**双向**校对：**模式 A** 代码→设计稿 还原度评审 + **模式 B** 设计稿→代码 反向对齐（双证据硬门） |
 | `references/design-review-workflow.md` | 设计稿**本身**质量走查（6 维评分卡 + 硬指标计数 + WCAG 对比度 + 状态机）。**含 HTML 单页评审分支**（§0·5：无画布时用 CSS 声明 + spec token 与无头浏览器截图凑齐双证据，不靠裸眼查源码） |
 | `references/redesign-protocol.md` | **改版 / 现代化 / 翻新存量稿**：三模式判定 → 动手前审计 → 保留红线 → 7 级现代化杠杆（一次一级）→ 样板确认 → 对账验收 |
+| `references/multiscreen-flow-workflow.md` | **多屏产品流程设计**：需求 → 页面清单（Phase A）→ 流程状态屏（Phase B）→ 画布排布（Phase C）→ 衔接对账（Phase D）。含 §一·五 平台适配表（Web 后台 / 小程序 / App / 多页官网 / 桌面大屏）、角色列与规模档位。用户给的是「一整套页面 / 一个产品全流程」而非单页时必读 |
 | `references/spec-mode.md` | **画布不可用时的规格交付**：9 节文档结构 + 收尾三问 + 质量门 + **§四·五 HTML 单页 H1–H5 交付验证门**（无 Ardot MCP 时必读；单轮续做 HTML 时必须走完 H1–H5 才能交付） |
 
 ### 类型指南
@@ -271,6 +272,7 @@ metadata:
 ### Step 2: 创意 vs 组合
 
 - 创意（新屏幕 / 页面 / dashboard / 换肤）→ Step 3–4
+- **多屏产品（≥2 个功能页面 / 整套页面 / 后台 / 小程序 / App / 多页站点）** → 先读 `references/multiscreen-flow-workflow.md`（§一·五 平台适配先对行），Phase A 页面清单与 Phase B 流程状态屏落盘后再进 Step 3–4
 - 组合（"加个按钮"、"移动这个"）→ 跳过 Step 3–4，进 Step 5，读 `references/design-rules.md`（**Step 1 已完成**，这句话不能用来跳过变量表读取）
 
 ### Step 3: 加载设计类型指南
@@ -316,6 +318,7 @@ metadata:
    - **`build_style_guide` 不可用 / 返回空** → 用 `style-lexicon.md` §4 的 4 个 token 兜底
      （极简 / 杂志排版 / 液态玻璃 / 新粗野），并在交付说明标注「参数为估算，非官方 token 库」。
    - 兜底同样受设计系统门约束：文件有 COLOR 变量时**必须绑变量**，兜底值只用来判断该绑哪个语义角色。
+5. **文字对比度（硬门）**：本步定下的文字色 / 占位色 / 标签色，落画布前按 `references/design-review-workflow.md` §3 的公式各算一次——正文 ≥ 4.5:1、大字（≥24px 或 ≥18.66px 且 bold）≥ 3:1；不达标直接改色值再往下走，别留到评审才发现（品牌色例外见该流程 §2 一.2）。
 
 ### Step 5–6: 空间 + 检视（并行）
 
@@ -411,7 +414,7 @@ metadata:
 
 ## Essential Constraints（硬约束）
 
-完整规则、属性 schema 与排障以 **`references/design-rules.md`** 为准。
+完整规则与排障以 **`references/design-rules.md`** 为准，属性 schema 以 **`references/ardot-schema.md`** 为准；组件 / 变量 / 共享样式分别以 `component-instance.md` / `design-variables.md` / `shared-styles.md` 为准（`design-rules.md` 对应章节只留指针）。
 
 | 维度 | ✅ 必须 | ❌ 禁止 |
 |---|---|---|
@@ -451,8 +454,9 @@ metadata:
 | 代码还原设计稿的还原度评审 | `references/code-review-workflow.md` 模式 A |
 | 设计稿对齐真实代码（改设计贴代码） | `references/code-review-workflow.md` 模式 B |
 | 设计稿质量评审 / **去 AI 味 / 一眼 AI / 设计不像人做的 / 参考图拆解成约束** | `references/design-review-workflow.md`；观感层（模板化 / 均匀填满 / 完成度）按该流程 §2「三点五」引 `references/anti-ai-slop-checklist.md`（换 App 测试 → 三大来源 → 五维度 → 参考拆解 10 组模板）。可与改版 / Spec Mode 叠加 |
-| 代码复原成设计稿 / C2D / 老项目只剩代码 / 设计稿和线上不一致 | 先读 `references/design-rules.md`（坐标、flexbox、属性 schema）；`references/canvas-expression-limits.md` 仅作**排查线索**——其中图片染色 / 细描边 / 文本截断三条标「案例报告、未实测」，不得当能力结论或验收依据 |
+| 代码复原成设计稿 / C2D / 老项目只剩代码 / 设计稿和线上不一致 | 先读 `references/design-rules.md`（坐标、flexbox）与 `references/ardot-schema.md`（属性 schema）；`references/canvas-expression-limits.md` 仅作**排查线索**——其中图片染色 / 细描边 / 文本截断三条标「案例报告、未实测」，不得当能力结论或验收依据 |
 | **改版 / 现代化 / 翻新（已有设计稿）** | `references/redesign-protocol.md`。⛔ **先判三模式**（绿地 / 保留式 / 推翻式），判不出就问一句，别默认推翻；⛔ 未审计不许动手 |
+| **多屏产品 / 完整流程（一个产品多页面：Web 后台 / 小程序 / App / 多页站点）** | `references/multiscreen-flow-workflow.md`。⛔ 先对 §一·五 平台适配，再出页面清单（Phase A）与流程状态屏（Phase B）落画布；基准屏先出、逐屏校验、交付前对账（Phase D） |
 | **图标套装 / 图标家族 / 线性图标 / 面性图标** | 硬门：先 Read `references/icon-production.md`（取源优先级 → 选中态信号 → 三指标量化验收）。⛔ 不许凭记忆写 path，不许把描边膨胀当实心版；交付前跑 `scripts/icon-audit.py`，把外框 / 墨量 / 中心三项数字贴出来 |
 | **通用海报 / 封面 / banner** | `references/guidelines-poster.md`（画布内可编辑交付物） |
 | **直播海报** | `references/livestream-poster/overview.md` → 按其工作流选择表进 `workflows/style-reference\|style-selection\|style-matching.md`，再 `render-and-compose.md` 出图排版。⛔ 依赖 `ImageGen` 工具，工具不可用时停止并告知用户 |

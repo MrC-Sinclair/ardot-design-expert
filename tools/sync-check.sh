@@ -76,7 +76,7 @@ MAP=(
   "references/apply-variables-tool-usage.md|ardot-design-core/tool-usage/apply-variables.md|VERBATIM"
   "references/guidelines-code.md|ardot-design-to-code/references/guidelines-code.md|VERBATIM"
   "references/guidelines-tailwind.md|ardot-design-to-code/references/guidelines-tailwind.md|VERBATIM"
-  "references/guidelines-mobile-app.md|ardot-ui-design/references/guidelines-mobile-app.md|VERBATIM"
+  "references/guidelines-mobile-app.md|ardot-ui-design/references/guidelines-mobile-app.md|FORK"
   "references/guidelines-table.md|ardot-ui-design/references/guidelines-table.md|VERBATIM"
   "references/guidelines-web-app.md|ardot-ui-design/references/guidelines-web-app.md|VERBATIM"
   "references/guidelines-slides.md|ardot-slides/references/guidelines-slides.md|VERBATIM"
@@ -195,7 +195,8 @@ done
 echo
 echo "── LOCAL-ONLY files（上游没有，勿删） ─────────────────────"
 for f in references/design-review-workflow.md references/code-review-workflow.md \
-         references/slides-agent-teams-workflow.md references/style-guide-tags.md; do
+         references/slides-agent-teams-workflow.md references/style-guide-tags.md \
+         references/multiscreen-flow-workflow.md; do
   [ -f "$f" ] && printf "  ★ %-46s\n" "$f" || printf "  ✗ %-46s 缺失！\n" "$f"
 done
 

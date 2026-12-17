@@ -65,7 +65,8 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
 
 - `skills/ardot-design-assistant-local/PROVENANCE.md`：逐文件标注 `verbatim`（与上游逐字节一致，改了会被覆盖）
   / `fork`（本地分叉，需人工合并）/ `local-only`。**动 reference 之前先查这张表。**
-- `references/design-rules.md`：画布操作的唯一事实来源，其他文档与它冲突时以它为准。
+- `references/design-rules.md`：画布操作总纲（编辑原则 / 坐标 / flexbox / 文本 / 颜色 / 图标 / 表格 / 图片 / 效果 / 排障 / 校验 / Forbidden Patterns）。
+  组件 / 变量 / 共享样式 / 属性 schema 四题的细则以专用 reference 为唯一事实来源（`component-instance.md` / `design-variables.md` / `shared-styles.md` / `ardot-schema.md`），design-rules 对应章节只留指针；专项与总纲冲突时以专项为准（专项跟上游 5.12.3 更近）。
 - `tools/official/`：官方 `fetch_guidelines` 原文快照（**不随包分发**）。改海报 / 多尺寸规则前，
   用它和 `guidelines-poster.md` 做 diff；官方原文里仍有失效写法，**不要整段照抄进 references**。
 
