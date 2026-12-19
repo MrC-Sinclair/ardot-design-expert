@@ -13,7 +13,7 @@ description: |
   Triggers 覆盖中英文口语化表达。所有画布操作必须经过 ardot MCP 工具。
   本 skill 自带全部规则与工作流，不依赖任何外部 skill，可在任意支持 MCP 的 IDE 中独立运行。
 metadata:
-  version: "1.8.20"
+  version: "1.8.21"
   author: Sinclair
   license: MIT
   upstream: "WorkBuddy built-in design skills 5.12.3（2026-12-09 复核，规则无实质更新）"
@@ -28,7 +28,7 @@ metadata:
 
 本 skill **自包含**：全部规则、schema、工作流、类型指南都在 `references/` 里，不依赖任何外部技能。
 
-- **其他 IDE**（Cursor / Claude Code / Cline 等）：Ardot MCP 需自行连接 → 连上走本文件全部流程，没连上走 Spec Mode（文末）。
+- **其他 IDE**（Cursor / Claude Code / Cline 等）：Ardot MCP 需自行配置 → 连上走本文件全部流程，没连上走 Spec Mode（文末），并在同轮附「Ardot MCP 接入引导」。
 - **WorkBuddy · 日常办公 / 代码开发模式**：Ardot MCP 可能未注入 → 按下面「通道与能力探测」判定，拿不到画布工具则进 Spec Mode。
 - **宿主已注入 `ardot-design-core`** → 执行下面的**宿主注入加载门**。
 
@@ -64,7 +64,7 @@ metadata:
 3. **文件开关通道单独判定**：`create_design` / `open_design` 未必在画布通道下。
    - 有 → 可代用户建 / 开文件（异步，调用后等待就绪，用 `fetch_file_info` 确认）。
    - 都没有 → **不要**尝试代开代建，引导用户在 Ardot 编辑器中手动打开 / 新建 `.ardot` 文件。
-4. 全部命名空间不可用 → 进入 **Spec Mode**（见文末「环境不可用 → 规格交付」），产出规格文档并询问用户下一步；**仅当用户明确拒绝文档时才终止**。
+4. 全部命名空间不可用 → 进入 **Spec Mode**（见文末「环境不可用 → 规格交付」），产出规格文档并询问用户下一步，**同轮附「Ardot MCP 接入引导」**（见文末，不阻塞交付）；**仅当用户明确拒绝文档时才终止**。
 
 > 历史坑（勿复现）：早期版本写死过"`mcp__ardot-design__*` 是主通道、`mcp__ardot__*` 常 `NO_ADAPTER`"。
 > 在部分环境里**恰好相反**（`ardot-design` 指向已禁用的 `127.0.0.1:50501` 本地路由，而 `ardot` 才是活通道）。
@@ -272,7 +272,7 @@ metadata:
 ### Step 2: 创意 vs 组合
 
 - 创意（新屏幕 / 页面 / dashboard / 换肤）→ Step 3–4
-- **多屏产品（≥2 个功能页面 / 整套页面 / 后台 / 小程序 / App / 多页站点）** → 先读 `references/multiscreen-flow-workflow.md`（§一·五 平台适配先对行），Phase A 页面清单与 Phase B 流程状态屏落盘后再进 Step 3–4
+- **多屏产品（≥2 个功能页面 / 整套页面 / 后台 / 小程序 / App / 多页站点）** → 先读 `references/multiscreen-flow-workflow.md`（§一·五 平台适配先对行），Phase A 页面清单与 Phase B 流程状态屏落盘后再进 Step 3–4；清单与第一屏**同一轮**产出（缺信息用 ≤3 条假设补齐，待确认进交付说明，⛔ 不先给清单等确认）
 - 组合（"加个按钮"、"移动这个"）→ 跳过 Step 3–4，进 Step 5，读 `references/design-rules.md`（**Step 1 已完成**，这句话不能用来跳过变量表读取）
 
 ### Step 3: 加载设计类型指南
@@ -370,7 +370,7 @@ metadata:
 | T2 内容填充 | 文本内容、实例属性 | **跳过**，并入下一批一起验 |
 | T2b token 绑定 | 任何颜色 / 圆角 / 间距被写入或复制 | **只做结构读回**：`batch_read(properties: ["fills","strokes","cornerRadius"])`，**不传** `resolveVariables`；返回 `$...` 才算过，见到 hex 即返工。每个区块收尾跑一次，不必每批 |
 | T3 视觉 / 样式 | `fill`、排版、效果、圆角、描边 | 只 `capture_screenshot` |
-| T4 区块完成 | 一整个逻辑区块（hero / features / footer）做完 | `capture_screenshot` + `capture_layout` **各一次** |
+| T4 区块完成 | 一整个逻辑区块（hero / features / footer）做完 | `capture_screenshot` + `capture_layout` **各一次**；同批做**文本溢出检查**：固定高 / `maxLines` 导致的裁切、截断逐块改回（`hug_contents` 或加高，排障见 `design-rules.md`），⛔ 只看截图不查溢出不算校验 |
 | T5 整页 | 所有区块合并 | 最后一次全页 `capture_screenshot` |
 
 - 每个 `capture_screenshot` 都要 Read 返回的图片，**只拿到路径不算视觉验证**。
@@ -437,6 +437,7 @@ metadata:
 | 复制后代 | 用 C() 的 `descendants` 改复制出的后代 | 对复制出的后代直接 U()（ID 已变） |
 | 校验参数 | `capture_screenshot` 传 `fileUrl` + `nodeIds`（单次 ≤ 10）；`capture_layout` 必带 `parentId` | 用不存在的 `screenShotDir` |
 | 浮点颜色 | 保留 2 位小数 | 长浮点 |
+| 尺寸 / 间距档位 | 间距与尺寸只用 4px 基准档位（4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64）；派生尺寸（弹窗高 / 徽标 / 图标 / 容器高）立 token 名或写明算式（内容尺寸 + padding），规格与 HTML 预览里每个 px 可追溯到 token 表或档位（口径见 `spec-mode.md` §二.8） | 档位外散值（2px / 3px 这类视觉微调、`margin-left: 2px`）；无出处的派生尺寸 |
 
 ---
 
@@ -457,7 +458,7 @@ metadata:
 | 代码复原成设计稿 / C2D / 老项目只剩代码 / 设计稿和线上不一致 | 先读 `references/design-rules.md`（坐标、flexbox）与 `references/ardot-schema.md`（属性 schema）；`references/canvas-expression-limits.md` 仅作**排查线索**——其中图片染色 / 细描边 / 文本截断三条标「案例报告、未实测」，不得当能力结论或验收依据 |
 | **改版 / 现代化 / 翻新（已有设计稿）** | `references/redesign-protocol.md`。⛔ **先判三模式**（绿地 / 保留式 / 推翻式），判不出就问一句，别默认推翻；⛔ 未审计不许动手 |
 | **多屏产品 / 完整流程（一个产品多页面：Web 后台 / 小程序 / App / 多页站点）** | `references/multiscreen-flow-workflow.md`。⛔ 先对 §一·五 平台适配，再出页面清单（Phase A）与流程状态屏（Phase B）落画布；基准屏先出、逐屏校验、交付前对账（Phase D） |
-| **图标套装 / 图标家族 / 线性图标 / 面性图标** | 硬门：先 Read `references/icon-production.md`（取源优先级 → 选中态信号 → 三指标量化验收）。⛔ 不许凭记忆写 path，不许把描边膨胀当实心版；交付前跑 `scripts/icon-audit.py`，把外框 / 墨量 / 中心三项数字贴出来 |
+| **图标套装 / 图标家族 / 线性图标 / 面性图标** | 硬门：先 Read `references/icon-production.md`（取源优先级 → 选中态信号 → 三指标量化验收）。⛔ 不许凭记忆写 path，不许把描边膨胀当实心版；交付前跑 `scripts/icon-audit.py`，把外框 / 墨量 / 中心三项数字贴出来，并附 §9.1 的 Markdown 决策与验收表（用户指定 Markdown 交付时报告即第一交付物）；同一图标换源上限 2 轮，到上限如实标未达标并停 |
 | **通用海报 / 封面 / banner** | `references/guidelines-poster.md`（画布内可编辑交付物） |
 | **直播海报** | `references/livestream-poster/overview.md` → 按其工作流选择表进 `workflows/style-reference\|style-selection\|style-matching.md`，再 `render-and-compose.md` 出图排版。⛔ 依赖 `ImageGen` 工具，工具不可用时停止并告知用户 |
 | **AI 生图 / 生视频 / 品牌资产** | 先读 `references/miora/creative-core.md`（环境护栏 + 家族底座），再按 `references/miora/{brand,image,video}/` 领域文档走。⛔ `miora_*` 工具不可用时立即停止并告知用户，不要伪造产物 |
@@ -509,7 +510,14 @@ metadata:
 
 ## 环境不可用 → 规格交付（Spec Mode）
 
-画布通道探测全部失败时，**不要空手结束**。按 `references/spec-mode.md` 交付一份规格文档：
+画布通道探测全部失败时，**不要空手结束**。按 `references/spec-mode.md` 交付一份规格文档，并**同轮**附上下面的接入引导：
+
+**Ardot MCP 接入引导（自检 / 安装 / 配置；⛔ 不许只用"请先安装"一句话打发）**
+
+- **WorkBuddy**：Ardot 是「系统上下文连接器」，按会话注入，通常不出现在连接器面板。① 确认当前会话已连接 Ardot；② 已连但探不到工具 → **新开一个会话**再探（MCP 工具只在会话启动时注入）；③ 仍探不到 → 请平台管理员确认已为本会话启用 Ardot 连接。
+- **Cursor / Claude Code / Cline 等支持 MCP 的 IDE**：① 打开该客户端的 MCP 设置（`mcpServers` 配置或 MCP 面板）；② 按 Ardot 客户端 / Ardot 官方接入文档给出的地址或启动命令添加 Ardot MCP 服务；③ 保存后**新开会话**（多数客户端只在启动时加载 MCP 工具）；④ 回来说一句"连上了"，重新探测后继续落画布。
+- ⛔ 不编造包名 / 启动命令 / URL / 端口；不确定就如实说「具体地址以 Ardot 官方文档和你客户端的 MCP 设置页为准」，把填写动作交给用户。
+- 引导**不阻塞本轮交付**：下面 1–4 步照常同轮执行。
 
 1. 一句话说明现状（用户语言）：`未检测到 Ardot MCP，本次先交付规格文档（DESIGN-SPEC.md），不占用画布。`
 2. 按 spec-mode 的固定 9 节写 `DESIGN-SPEC.md` 到用户工作目录（用户指定路径优先）；写第 4/5/9 节及单轮续做 HTML 前先读 `style-guide.md`（§二.7）。
@@ -517,7 +525,7 @@ metadata:
 4. 单轮 / 用户不回答 → 直接按选项 2 出 HTML，**交付前走 §四·五 的 H1–H5 验证门**，写完不等于交付。
 
 ⛔ 禁止：声称已在画布完成、编造截图路径、用"请先安装"一句话打发用户。
-⛔ 例外：用户明确拒绝文档（「我就要画布」「别写文档」）时，才原样输出下面提示并停止。
+⛔ 例外：用户明确拒绝文档（「我就要画布」「别写文档」）时，输出下面的连接器提示 + 上面的接入引导并停止。
 
 > 🎨 要使用 Ardot 设计功能，请确认 **Ardot MCP** 服务已安装并连接。
 

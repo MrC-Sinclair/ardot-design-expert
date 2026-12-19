@@ -18,7 +18,7 @@ Phase 4: Verification & Preview (local server preview and comparison)
 
 ## Phase 0: Platform Clarification (MANDATORY)
 
-Before calling any Ardot tool, you **MUST** confirm the output strategy with the user through a structured multiple-choice dialog. Free-form questions are **forbidden** in this phase — always present concrete options.
+Before calling any Ardot tool, confirm the output strategy with the user through a structured multiple-choice dialog. Free-form questions are **forbidden** in this phase — always present concrete options. **Asking and building happen in the same turn**: an unanswered question or a single-turn environment never blocks a first pass (see rule 3 and `agents/ardot-design-expert.md` **Assume-and-Build**).
 
 ### Default Strategy (Highest Priority)
 
@@ -26,10 +26,10 @@ Before calling any Ardot tool, you **MUST** confirm the output strategy with the
 
 ### Mandatory Rules
 
-1. **MUST use the AskUserQuestion tool** — never output the questions as plain text.
+1. **MUST use the AskUserQuestion tool when it exists** — never output the questions as plain text. If the host has no such tool or the session is single-turn, skip straight to rule 3's default combination.
 2. **Ask all questions in a single call**: content source / use case / visual style / page count / (...).
-3. **No default fallbacks** — unless the user explicitly says "you decide", any unanswered item blocks entry into Phase 0; do NOT silently fall back to "use Free creation if unsure".
-5. **After the AskUserQuestion call**, supplement with a plain-text note describing your assumptions/recommendation rationale (for transparency), then wait for the user's reply.
+3. **缺答不阻塞（与 Assume-and-Build 一致）** — 用户未回答 / 单轮环境 / 只说了"做个页面"时，一律取 **Recommended 默认组合**（单 HTML 文件 + 跟随设计稿原始画布 + 保留原画布等比缩放；技术栈按用户项目推断，项目为空时取单 HTML），开头用一行声明假设（≤3 条），**同一轮继续进 Phase 1**。do NOT silently fall back to "use Free creation if unsure". 唯一例外：用户明确说「先别做，先问我」时才停等。
+4. **After the AskUserQuestion call**, supplement with a one-line note describing your assumptions / recommendation rationale, then keep building in the same turn with the recommended defaults already applied — never end a turn with only questions.
 
 ### Step 0.1: Ask via Multiple-Choice Questions (MANDATORY)
 
@@ -74,9 +74,9 @@ After collecting answers:
 
 1. Summarize the locked decisions in **one line**, e.g.:
    > 已确认：单 HTML 文件 · 跟随设计稿原始画布 · 保留原画布 + 等比缩放。
-2. Wait for **explicit confirmation** ("确认" / "OK" / "继续" 等) before proceeding to Phase 1.
-3. If the user replies "随便" / "你决定" / 未明确选择 — apply the **default combination**: `单 HTML 文件 + 跟随设计稿原始画布 + 保留原画布 + 等比缩放`, restate it, and still wait for confirmation.
-4. **A missing or ambiguous answer is a hard blocker** — do not proceed to Phase 1 with assumptions.
+2. Proceed to Phase 1 in the **same turn** with the recommended defaults unless the user explicitly says "先别做 / 先问我"; if the user did answer with other options, use their choices.
+3. If the user replies "随便" / "你决定" / 未明确选择 — apply the **default combination**: `单 HTML 文件 + 跟随设计稿原始画布 + 保留原画布 + 等比缩放`, restate it in one line, and continue to Phase 1.
+4. **A missing or ambiguous answer is NOT a blocker** — proceed to Phase 1 with ≤3 stated assumptions, matching **Assume-and-Build** in `agents/ardot-design-expert.md`. Only an explicit "先别做，先问我" stops the flow.
 5. If the user later changes their mind, re-run Step 0.1 for the affected questions only.
 
 ### Single-HTML Output Rules (when Q1 = 单 HTML 文件)
